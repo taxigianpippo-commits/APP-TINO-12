@@ -6,8 +6,6 @@
 .chunkRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#13151d;border:1px solid #2b3042;border-radius:12px;padding:10px;margin-top:8px}
 .funcDrawer{background:#161923;border:1px solid #2e3346;border-radius:14px;padding:8px;margin-top:8px}
 .funcGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.voicePill{display:inline-flex;align-items:center;gap:6px;background:#1e222e;border:1px solid #333;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;color:#9aa3b2}
-.voicePill.active{border-color:#22c55e;color:#22c55e}
 .statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
 .statBox{background:#1a1d27;border:1px solid #2a2d3a;border-radius:14px;padding:12px}
 .statBox span{font-size:11px;color:#9aa3b2;display:block}
@@ -19,12 +17,8 @@
 <div id="wizardModal">
   <div class="wizHeader">
     <div><b id="wizTitle">NUOVO</b> <span id="wizCount" style="color:#9aa3b2;font-size:12px"></span></div>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button id="voiceBadge" class="voicePill" type="button" onclick="toggleVoice()">🎙️ Voce OFF</button>
-      <button class="s" type="button" onclick="triggerManualVoice()">🎤 Ascolta</button>
-    </div>
+    <button class="s" type="button" onclick="closeWizard()">✕ Chiudi</button>
   </div>
-  <div id="voiceStatus" style="padding:4px 12px;font-size:11px;color:#9aa3b2;background:#13151d;border-bottom:1px solid #1e222e">Voce in attesa</div>
   <div class="wizBar"><i id="wizProgress"></i></div>
   <div class="wizBody">
     <div id="wiz1" class="wizStep on">
@@ -45,7 +39,7 @@
 
     <div id="wiz2" class="wizStep">
       <h2>Scatola</h2>
-      <p style="font-size:12px;color:#9aa3b2;margin-top:0">Scrivi o di' il numero della scatola e poi di' <b>"avanti"</b>.</p>
+      <p style="font-size:12px;color:#9aa3b2;margin-top:0">Scrivi il numero della scatola e premi <b>AVANTI</b>.</p>
       <label>N° scatola* <input id="wizSc" type="number" inputmode="numeric" enterkeyhint="next" placeholder="12" style="font-size:28px;text-align:center;font-weight:900;padding:18px" onkeydown="if(event.key==='Enter'){event.preventDefault();wizNext();}"></label>
       <button class="d" style="width:100%;margin-top:12px;padding:16px;border:2px dashed #facc15;color:#facc15" type="button" onclick="wizSetSfuso()">📦 È SFUSO</button>
     </div>
@@ -182,7 +176,7 @@
   </div>
 
   <div id="quota" style="margin-top:8px;font-size:11px;color:#fbbf24"></div>
-  <input id="q" placeholder="Cerca articolo, scatola, descrizione..." oninput="render()" style="margin-top:8px">
+  <input id="q" placeholder="Cerca articolo, scatola, descrizione..." oninput="RENDER_LIMIT=25;render()" style="margin-top:8px">
 
   <div class="tabs">
     <div id="tMag" class="tab a" onclick="setTab('mag')">Da Scaricare<br><span id="cMag">0</span></div>
@@ -230,7 +224,15 @@ const FB_PROMO_TEXT = `VISITA LA PAGINA FACEBOOK "DI TUTTO UN PO'" per vedere tu
 let D=[],DB=null,TAB='mag',EDIT_ID=null,curIm=[],SELL_ID=null,SELL_PLAT='',SELL_SHIP='';
 let WIZ={im:[],sc:'',poSfuso:'',isSfuso:false,nome:'',desc:'',market:'',prezzo:''};
 let WIZ_STEP=1,WIZ_HISTORY=[],chartPlatObj=null,chartMonthObj=null,SHIP_VIEW_ID=null;
-let CAM_STREAM=null,RECOG=null,VOICE_ON=false;
+let CAM_STREAM=null,RENDER_LIMIT=25;
+
+function escHtml(v){
+  return String(v==null?'':v)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
 
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('inventario_v6_db',1);r.onupgradeneeded=e=>{try{e.target.result.createObjectStore('beni',{keyPath:'id'});}catch{}};r.onsuccess=e=>{DB=e.target.result;res(DB);};r.onerror=rej;});}
 
@@ -241,9 +243,11 @@ async function loadDB(){
     let store=tx.objectStore('beni');
     let req=store.getAll();
     req.onsuccess=async()=>{
-      D=req.result||[];
+      D=Array.isArray(req.result)?req.result:[];
       let need=false;
-      D.forEach(o=>{
+      D.forEach((o,idx)=>{
+        if(!o || typeof o!=='object')return;
+        if(o.id===undefined || o.id===null || o.id===''){o.id=Date.now()+idx;need=true;}
         if(o.zip==undefined){o.zip=false;need=true;}
         if(o.personal==undefined){o.personal=false;need=true;}
         if(o.soldPrice==undefined){o.soldPrice='';need=true;}
@@ -257,6 +261,7 @@ async function loadDB(){
         if(o.fbDone==undefined){o.fbDone=false;need=true;}
         if(o.dirtyBackup==undefined){o.dirtyBackup=true;need=true;}
       });
+      D=D.filter(o=>o && typeof o==='object');
       updQuota();
       render();
       if(need)await saveDB();
@@ -452,6 +457,7 @@ async function doRestoreFile(input){
 
 function setTab(t){
   TAB=t;
+  RENDER_LIMIT=25;
   document.getElementById('tMag').className='tab '+(t=='mag'?'a':'i');
   document.getElementById('tAll').className='tab '+(t=='all'?'a':'i');
   document.getElementById('tPers').className='tab '+(t=='pers'?'a':'i');
@@ -462,150 +468,6 @@ function setTab(t){
 }
 
 function hideKeyboard(){if(document.activeElement)document.activeElement.blur();}
-
-function setVoiceStatus(msg){
-  let el=document.getElementById('voiceStatus');
-  if(el)el.textContent=msg;
-}
-
-function italianWordsToNumber(txt){
-  let clean=txt.toLowerCase().replace(/[^\w\sàèéìòù]/g,' ').trim();
-  let direct=clean.match(/\d+/);
-  if(direct)return direct[0];
-  const map={zero:0,uno:1,una:1,due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10,undici:11,dodici:12,tredici:13,quattordici:14,quindici:15,sedici:16,diciassette:17,diciotto:18,diciannove:19,venti:20,trenta:30,quaranta:40,cinquanta:50,sessanta:60,settanta:70,ottanta:80,novanta:90,cento:100};
-  for(let [k,v] of Object.entries(map)){
-    if(new RegExp('\\b'+k+'\\b').test(clean))return String(v);
-  }
-  return '';
-}
-
-function startVoice(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    setVoiceStatus('Microfono web non supportato in questo browser');
-    return;
-  }
-  if(!window.isSecureContext && location.hostname!=='localhost' && location.hostname!=='127.0.0.1'){
-    setVoiceStatus('Avviso: il microfono richiede HTTPS o localhost (ora sei su '+location.protocol+')');
-  }
-  VOICE_ON=true;
-  updateVoiceUI(true);
-  triggerManualVoice();
-}
-
-function triggerManualVoice(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    setVoiceStatus('Microfono non disponibile su questo browser');
-    return;
-  }
-  VOICE_ON=true;
-  updateVoiceUI(true);
-  try{
-    if(RECOG){try{RECOG.stop();}catch{}}
-    RECOG=new SR();
-    RECOG.lang='it-IT';
-    RECOG.continuous=false;
-    RECOG.interimResults=false;
-    RECOG.onstart=()=>setVoiceStatus('🎙️ In ascolto... di "avanti", "indietro" o un numero');
-    RECOG.onresult=(e)=>{
-      let res=e.results[e.results.length-1];
-      if(!res)return;
-      let cmd=res[0].transcript.toLowerCase().trim();
-      setVoiceStatus('Sentito: "'+cmd+'"');
-      handleVoiceCommand(cmd);
-    };
-    RECOG.onerror=(ev)=>{
-      setVoiceStatus('Microfono: '+(ev.error||'controlla permessi microfono in Impostazioni'));
-    };
-    RECOG.onend=()=>{
-      if(VOICE_ON && document.getElementById('wizardModal').classList.contains('on') && WIZ_STEP!==1){
-        setTimeout(()=>{
-          if(VOICE_ON && document.getElementById('wizardModal').classList.contains('on')){
-            try{RECOG.start();}catch{}
-          }
-        },350);
-      }else{
-        updateVoiceUI(false);
-      }
-    };
-    RECOG.start();
-  }catch(err){
-    setVoiceStatus('Errore avvio microfono: '+err.message);
-  }
-}
-
-function stopVoice(){
-  VOICE_ON=false;
-  updateVoiceUI(false);
-  if(RECOG){try{RECOG.stop();}catch{}}
-  setVoiceStatus('Voce spenta');
-}
-
-function toggleVoice(){
-  if(VOICE_ON)stopVoice();
-  else startVoice();
-}
-
-function updateVoiceUI(on){
-  let b=document.getElementById('voiceBadge');
-  if(!b)return;
-  b.classList.toggle('active',on);
-  b.textContent=on?'🎙️ Voce ON':'🎙️ Voce OFF';
-}
-
-function handleVoiceCommand(cmd){
-  if(!document.getElementById('wizardModal').classList.contains('on'))return;
-  if(cmd.includes('indietro')){
-    wizBack();
-    return;
-  }
-  if(WIZ_STEP===1){
-    if(cmd.includes('avanti')||cmd.includes('esci')||cmd.includes('fine')||cmd.includes('basta')){
-      exitCameraAndNext();
-    }
-    return;
-  }
-  if(WIZ_STEP===2){
-    if(cmd.includes('sfuso')){
-      wizSetSfuso();
-      return;
-    }
-    let num=italianWordsToNumber(cmd);
-    if(num){
-      document.getElementById('wizSc').value=num;
-      WIZ.sc=num;
-    }
-    if(cmd.includes('avanti')){
-      wizNext();
-    }
-    return;
-  }
-  if(WIZ_STEP==='2b'){
-    if(cmd.includes('avanti')){
-      wizNext();
-    }else if(cmd.length>1){
-      document.getElementById('wizPoSfuso').value=cmd;
-    }
-    return;
-  }
-  if(WIZ_STEP===4||WIZ_STEP===5){
-    if(cmd.includes('avanti')){
-      wizNext();
-    }
-    return;
-  }
-  if(WIZ_STEP===6){
-    let num=italianWordsToNumber(cmd);
-    if(num){
-      let el=document.getElementById('wizPrezzo');
-      el.value=num+',00';
-    }
-    if(cmd.includes('salva')||cmd.includes('avanti')||cmd.includes('fine')||cmd.includes('conferma')){
-      wizNext();
-    }
-  }
-}
 
 async function startCameraStream(){
   stopCameraStream();
@@ -671,12 +533,10 @@ function openWizard(){
   document.getElementById('wizardModal').classList.add('on');
   wizShowStep(1);
   startCameraStream();
-  startVoice();
 }
 
 function closeWizard(){
   stopCameraStream();
-  stopVoice();
   hideKeyboard();
   document.getElementById('wizardModal').classList.remove('on');
 }
@@ -1281,51 +1141,85 @@ function openStats(){
 }
 function closeStats(){document.getElementById('statsModal').classList.remove('on');}
 
+function loadMoreItems(){
+  RENDER_LIMIT+=25;
+  render();
+}
+
 function render(){
-  let q=(document.getElementById('q').value||'').toLowerCase().trim();
-  let list=D.filter(o=>{
-    if(TAB=='mag'&&!(o.st=='mag' && !o.zip && !o.personal))return false;
-    if(TAB=='all'&&!(o.st=='mag' && !o.personal))return false;
-    if(TAB=='pers'&&!(o.st=='mag' && o.personal))return false;
-    if(TAB=='ship'&&o.st!='ship')return false;
-    if(TAB=='ven'&&o.st!='ven')return false;
-    if(q){
-      let hay=`${o.n||''} ${o.sc||''} ${o.de||''} ${o.no||''} ${o.soldPlat||''}`.toLowerCase();
-      if(!hay.includes(q))return false;
+  try{
+    let q=(document.getElementById('q').value||'').toLowerCase().trim();
+    let list=D.filter(o=>{
+      if(!o || typeof o!=='object')return false;
+      if(TAB=='mag'&&!(o.st=='mag' && !o.zip && !o.personal))return false;
+      if(TAB=='all'&&!(o.st=='mag' && !o.personal))return false;
+      if(TAB=='pers'&&!(o.st=='mag' && o.personal))return false;
+      if(TAB=='ship'&&o.st!='ship')return false;
+      if(TAB=='ven'&&o.st!='ven')return false;
+      if(q){
+        let hay=`${o.n||''} ${o.sc||''} ${o.de||''} ${o.no||''} ${o.soldPlat||''}`.toLowerCase();
+        if(!hay.includes(q))return false;
+      }
+      return true;
+    });
+
+    let totalFiltered=list.length;
+    let visibleList=list.slice(0,RENDER_LIMIT);
+
+    let cardsHtml=visibleList.map(o=>{
+      let safeId=Number(o.id)||0;
+      let safeName=escHtml(o.n||'Senza nome');
+      let safeSc=escHtml(o.sc||'');
+      let safePo=escHtml(o.po||'');
+      let safePrc=escHtml(o.prc||'-');
+      let descStr=String(o.de||'');
+      let shortDesc=escHtml(descStr.slice(0,220)+(descStr.length>220?'...':''));
+      let imgs=Array.isArray(o.im)?o.im.filter(s=>typeof s==='string' && s.startsWith('data:image')):[];
+      let badgeClass=o.st=='ven'?'sold':(o.st=='ship'?'ship':(o.personal?'pers':(o.zip?'ok':'new')));
+      let badgeText=o.st=='ven'?'VENDUTO':(o.st=='ship'?'DA SPEDIRE':(o.personal?'PERSONALE':(o.zip?'IN ZIP':'NUOVO')));
+
+      return `
+        <div class="card ${o.personal?'pers':''}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+            <div>
+              <b style="font-size:16px">${safeName}</b><br>
+              <span style="font-size:12px;color:#9aa3b2">Scatola: <b>${safeSc}</b>${o.sc=='SFUSO'&&safePo?` (${safePo})`:''} • Prezzo: <b>${safePrc}</b></span>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">
+              ${o.fbDone?`<span class="badge ok">✅ FB</span>`:''}
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+          </div>
+          <div class="fbCheckRow ${o.fbDone?'checked':''}" onclick="toggleFb(${safeId})" role="checkbox" aria-checked="${o.fbDone?'true':'false'}">
+            <div class="fbCheckLeft">
+              <span class="fbCheckBox">${o.fbDone?'✓':''}</span>
+              <span>Condiviso su Facebook</span>
+            </div>
+            <span style="font-size:11px;font-weight:800;color:${o.fbDone?'#22c55e':'#9aa3b2'}">${o.fbDone?'✓ Condiviso':'Da condividere'}</span>
+          </div>
+          ${imgs.length?`<div class="thumbs">${imgs.map(s=>`<div class=th><img src="${s}" loading="lazy"></div>`).join('')}</div>`:''}
+          ${descStr?`<p style="font-size:13px;color:#cbd5e1;margin:8px 0 0;white-space:pre-line">${shortDesc}</p>`:''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            <button class="s" onclick="openModal(${safeId})">Modifica</button>
+            ${o.st=='mag'?`<button class="g s" onclick="openSellModal(${safeId})">Vendi</button>`:''}
+            ${o.st=='ship'?`<button class="b s" onclick="openShipModal(${safeId})">Gestisci Spedizione</button>`:''}
+            <button class="s" onclick="togglePers(${safeId})">${o.personal?'Togli ⭐':'⭐ Pers.'}</button>
+            <button class="${o.fbDone?'fbDone':'fb'} s" onclick="shareToFbFeed(${safeId})">${o.fbDone?'✅ FB CONDIVISO':'FB'}</button>
+            <button class="d s" onclick="delItem(${safeId})" style="color:#ef4444">Elimina</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    let moreHtml='';
+    if(totalFiltered>visibleList.length){
+      moreHtml=`<div class="card" style="text-align:center"><button class="y bigBtn" onclick="loadMoreItems()">Carica altri articoli (mostrati ${visibleList.length} di ${totalFiltered})</button></div>`;
     }
-    return true;
-  });
-  document.getElementById('L').innerHTML=list.length?list.map(o=>`
-    <div class="card ${o.personal?'pers':''}">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-        <div>
-          <b style="font-size:16px">${o.n}</b><br>
-          <span style="font-size:12px;color:#9aa3b2">Scatola: <b>${o.sc}</b>${o.sc=='SFUSO'&&o.po?` (${o.po})`:''} • Prezzo: <b>${o.prc||'-'}</b></span>
-        </div>
-        <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">
-          ${o.fbDone?`<span class="badge ok">✅ FB</span>`:''}
-          <span class="badge ${o.st=='ven'?'sold':(o.st=='ship'?'ship':(o.personal?'pers':(o.zip?'ok':'new')))}">${o.st=='ven'?'VENDUTO':(o.st=='ship'?'DA SPEDIRE':(o.personal?'PERSONALE':(o.zip?'IN ZIP':'NUOVO')))}</span>
-        </div>
-      </div>
-      <div class="fbCheckRow ${o.fbDone?'checked':''}" onclick="toggleFb(${o.id})" role="checkbox" aria-checked="${o.fbDone?'true':'false'}">
-        <div class="fbCheckLeft">
-          <span class="fbCheckBox">${o.fbDone?'✓':''}</span>
-          <span>Condiviso su Facebook</span>
-        </div>
-        <span style="font-size:11px;font-weight:800;color:${o.fbDone?'#22c55e':'#9aa3b2'}">${o.fbDone?'✓ Condiviso':'Da condividere'}</span>
-      </div>
-      ${(o.im&&o.im.length)?`<div class="thumbs">${o.im.map(s=>`<div class=th><img src="${s}"></div>`).join('')}</div>`:''}
-      ${o.de?`<p style="font-size:13px;color:#cbd5e1;margin:8px 0 0;white-space:pre-line">${o.de.slice(0,220)}${o.de.length>220?'...':''}</p>`:''}
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-        <button class="s" onclick="openModal(${o.id})">Modifica</button>
-        ${o.st=='mag'?`<button class="g s" onclick="openSellModal(${o.id})">Vendi</button>`:''}
-        ${o.st=='ship'?`<button class="b s" onclick="openShipModal(${o.id})">Gestisci Spedizione</button>`:''}
-        <button class="s" onclick="togglePers(${o.id})">${o.personal?'Togli ⭐':'⭐ Pers.'}</button>
-        <button class="${o.fbDone?'fbDone':'fb'} s" onclick="shareToFbFeed(${o.id})">${o.fbDone?'✅ FB CONDIVISO':'FB'}</button>
-        <button class="d s" onclick="delItem(${o.id})" style="color:#ef4444">Elimina</button>
-      </div>
-    </div>
-  `).join(''):`<div class="card" style="text-align:center;color:#9aa3b2">Nessun articolo in questa visualizzazione.</div>`;
+
+    document.getElementById('L').innerHTML=list.length?(cardsHtml+moreHtml):`<div class="card" style="text-align:center;color:#9aa3b2">Nessun articolo in questa visualizzazione.</div>`;
+  }catch(err){
+    document.getElementById('L').innerHTML=`<div class="card" style="color:#ef4444"><b>Errore nella visualizzazione scheda:</b> ${escHtml(err.message)}</div>`;
+  }
 }
 
 loadDB();
