@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L'APP - TINO</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f1115;color:#e5e7eb;padding-bottom:120px}header{position:sticky;top:0;z-index:10;background:#0f1115ee;backdrop-filter:blur(10px);border-bottom:1px solid #222;padding:10px}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}input,select,textarea{width:100%;background:#171a23;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin-top:4px}label{font-size:12px;color:#9aa3b2;margin-top:8px;display:block;font-weight:600}.y{background:#facc15;color:#000;font-size:16px;padding:16px}.g{background:#22c55e;color:#000}.b{background:#06b6d4;color:#000}.d{background:#1e222e;color:#fff;border:1px solid #333}.s{background:#2a2e3e;color:#fff;border-radius:8px;border:1px solid #3a3f55;padding:7px 12px;font-size:12px}.c{background:#8b5cf6;color:#fff}.fb{background:#1877F2;color:#fff}.fbDone{background:#22c55e!important;color:#000!important;border:1px solid #16a34a!important}.fbCheckRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#141720;border:1px solid #2b3042;cursor:pointer}.fbCheckRow.checked{background:#13281b;border-color:#22c55e}.fbCheckLeft{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#e5e7eb}.fbCheckBox{width:20px;height:20px;border-radius:6px;border:2px solid #4b5563;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:#0f1115;color:#000}.fbCheckRow.checked .fbCheckBox{background:#22c55e;border-color:#22c55e;color:#000}.excel{background:#107C41;color:#fff}.tabs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.tab{flex:1;padding:10px;border-radius:12px;text-align:center;font-weight:800;line-height:1.2;font-size:12px;min-width:70px}.tab.a{background:#facc15;color:#000}.tab.i{background:#1e222e;color:#777}.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:16px;padding:12px;margin:10px}.card.pers{border:2px solid #ec4899}.badge{background:#facc15;color:#000;border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px}.badge.ok{background:#22c55e}.badge.new{background:#facc15}.badge.sold{background:#ef4444;color:#fff}.badge.plat{background:#3b82f6;color:#fff}.badge.ship{background:#f59e0b;color:#000}.badge.pers{background:#ec4899;color:#fff}.thumbs{display:flex;gap:6px;overflow:auto;margin-top:6px}.th{position:relative;flex:0 0 70px}.th img{width:70px;height:70px;object-fit:cover;border-radius:8px}.th b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}#m{position:fixed;inset:0;background:#0009;display:none;z-index:99;align-items:flex-end;justify-content:center}#m.o{display:flex}.sh{background:#13151d;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:16px}.hidden{display:none!important}#backupPanel{position:fixed;inset:0;background:#000d;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}#backupPanel.on{display:flex}.inner{background:#1e222e;border:1px solid #333;border-radius:16px;padding:16px;width:100%;max-width:600px;max-height:90vh;overflow:auto}.bigBtn{width:100%;display:block;margin-top:8px}.row3{display:flex;gap:5px;margin-top:6px}.row3 button{flex:1;padding:6px 8px;font-size:11px;border-radius:8px}#sellModal{position:fixed;inset:0;background:#000c;z-index:100001;display:none;align-items:center;justify-content:center;padding:14px}#sellModal.on{display:flex}.sellBox{background:#1e222e;border:2px solid #facc15;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto}.top-small{font-size:11px!important;padding:8px!important}
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L'APP - TINO</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f1115;color:#e5e7eb;padding-bottom:120px}header{position:sticky;top:0;z-index:10;background:#0f1115ee;backdrop-filter:blur(10px);border-bottom:1px solid #222;padding:10px}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}input,select,textarea{width:100%;background:#171a23;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin-top:4px}label{font-size:12px;color:#9aa3b2;margin-top:8px;display:block;font-weight:600}.y{background:#facc15;color:#000;font-size:16px;padding:16px}.g{background:#22c55e;color:#000}.b{background:#06b6d4;color:#000}.d{background:#1e222e;color:#fff;border:1px solid #333}.s{background:#2a2e3e;color:#fff;border-radius:8px;border:1px solid #3a3f55;padding:7px 12px;font-size:12px}.c{background:#8b5cf6;color:#fff}.fb{background:#1877F2;color:#fff}.fbDone{background:#22c55e!important;color:#000!important;border:1px solid #16a34a!important}.fbCheckRow,.shipCheckRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#141720;border:1px solid #2b3042;cursor:pointer}.fbCheckRow.checked,.shipCheckRow.checked{background:#13281b;border-color:#22c55e}.fbCheckLeft,.shipCheckLeft{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#e5e7eb}.fbCheckBox,.shipCheckBox{width:20px;height:20px;border-radius:6px;border:2px solid #4b5563;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:#0f1115;color:#000}.fbCheckRow.checked .fbCheckBox,.shipCheckRow.checked .shipCheckBox{background:#22c55e;border-color:#22c55e;color:#000}.shipSaleInfo{margin-top:8px;padding:8px 10px;border-radius:10px;background:#151822;border:1px solid #2d3448;font-size:12px;color:#cbd5e1}.excel{background:#107C41;color:#fff}.tabs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.tab{flex:1;padding:10px;border-radius:12px;text-align:center;font-weight:800;line-height:1.2;font-size:12px;min-width:70px}.tab.a{background:#facc15;color:#000}.tab.i{background:#1e222e;color:#777}.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:16px;padding:12px;margin:10px}.card.pers{border:2px solid #ec4899}.badge{background:#facc15;color:#000;border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px}.badge.ok{background:#22c55e}.badge.new{background:#facc15}.badge.sold{background:#ef4444;color:#fff}.badge.plat{background:#3b82f6;color:#fff}.badge.ship{background:#f59e0b;color:#000}.badge.pers{background:#ec4899;color:#fff}.thumbs{display:flex;gap:6px;overflow:auto;margin-top:6px}.th{position:relative;flex:0 0 70px}.th img{width:70px;height:70px;object-fit:cover;border-radius:8px}.th b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}#m{position:fixed;inset:0;background:#0009;display:none;z-index:99;align-items:flex-end;justify-content:center}#m.o{display:flex}.sh{background:#13151d;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:16px}.hidden{display:none!important}#backupPanel{position:fixed;inset:0;background:#000d;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}#backupPanel.on{display:flex}.inner{background:#1e222e;border:1px solid #333;border-radius:16px;padding:16px;width:100%;max-width:600px;max-height:90vh;overflow:auto}.bigBtn{width:100%;display:block;margin-top:8px}.row3{display:flex;gap:5px;margin-top:6px}.row3 button{flex:1;padding:6px 8px;font-size:11px;border-radius:8px}#sellModal{position:fixed;inset:0;background:#000c;z-index:100001;display:none;align-items:center;justify-content:center;padding:14px}#sellModal.on{display:flex}.sellBox{background:#1e222e;border:2px solid #facc15;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto}.top-small{font-size:11px!important;padding:8px!important}
 #wizardModal{position:fixed;inset:0;background:#0f1115;z-index:100002;display:none;flex-direction:column}#wizardModal.on{display:flex}.wizHeader{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #222;gap:8px}.wizBar{height:6px;background:#1e222e}.wizBar i{display:block;height:100%;background:#facc15;transition:width .3s}.wizBody{flex:1;display:flex;flex-direction:column;overflow:auto;padding:16px;padding-bottom:105px}.wizStep{display:none;flex:1;flex-direction:column}.wizStep.on{display:flex}.platGrid,.shipGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}.platBtn,.shipBtn{width:100%;padding:12px;text-align:left;font-size:14px;font-weight:800;background:#13151d;border:2px solid #333;color:#fff;border-radius:12px}.platBtn.sel{background:#3b82f6;border-color:#3b82f6;color:#fff}.shipBtn.sel{background:#f59e0b;border-color:#f59e0b;color:#000}.wizFooter{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid #333;background:#13151dfa;backdrop-filter:blur(10px);z-index:5}
 #shipModal{position:fixed;inset:0;background:#000c;z-index:100005;display:none;align-items:center;justify-content:center;padding:20px}#shipModal.on{display:flex}.shipBox{background:#1e222e;border:2px solid #f59e0b;border-radius:16px;padding:20px;width:100%;max-width:420px}
 #statsModal{position:fixed;inset:0;background:#0f1115;z-index:100003;display:none;overflow:auto}#statsModal.on{display:block}
@@ -256,6 +256,7 @@ async function loadDB(){
         if(o.shipOther==undefined){o.shipOther='';need=true;}
         if(o.soldAt==undefined){o.soldAt='';need=true;}
         if(o.shippedAt==undefined){o.shippedAt='';need=true;}
+        if(o.labelPrinted==undefined){o.labelPrinted=false;need=true;}
         if(o.st==undefined){o.st='mag';need=true;}
         if(o.marketInfo==undefined){o.marketInfo='';need=true;}
         if(o.fbDone==undefined){o.fbDone=false;need=true;}
@@ -728,6 +729,7 @@ async function wizSave(){
     shipOther:'',
     soldAt:'',
     shippedAt:'',
+    labelPrinted:false,
     fbDone:false,
     dirtyBackup:true
   };
@@ -862,6 +864,7 @@ async function confirmSell(){
     D[idx].shipMethod=SELL_SHIP;
     D[idx].shipOther=document.getElementById('shipOther').value.trim();
     D[idx].soldAt=new Date().toISOString();
+    D[idx].labelPrinted=false;
     D[idx].dirtyBackup=true;
   }
   await saveDB();
@@ -874,10 +877,11 @@ function openShipModal(id){
   let o=D.find(x=>x.id==id);
   if(!o)return;
   document.getElementById('shipItemName').textContent=o.n;
-  document.getElementById('shipItemDetails').textContent=`Scatola: ${o.sc}${o.po?' ('+o.po+')':''} • Importo: ${o.soldPrice} € (${o.soldPlat})`;
+  document.getElementById('shipItemDetails').textContent=`Piattaforma: ${o.soldPlat||'Altro'} • Scatola: ${o.sc}${o.po?' ('+o.po+')':''} • Importo: ${o.soldPrice} €`;
   document.getElementById('shipItemPics').innerHTML=(o.im||[]).map(s=>`<div class=th><img src="${s}"></div>`).join('');
   let how=o.shipMethod=='Altro'?(o.shipOther||'Altro'):o.shipMethod;
-  document.getElementById('shipItemHow').textContent='Spedizione: '+how;
+  let lblStatus=o.labelPrinted?'Etichetta stampata':'Etichetta da stampare';
+  document.getElementById('shipItemHow').textContent=`Spedizione: ${how} • ${lblStatus}`;
   document.getElementById('shipModal').classList.add('on');
 }
 function closeShipModal(){document.getElementById('shipModal').classList.remove('on');SHIP_VIEW_ID=null;}
@@ -888,12 +892,13 @@ async function markShipped(){
 }
 async function cancelShipToMag(){
   let idx=D.findIndex(x=>x.id==SHIP_VIEW_ID);
-  if(idx!==-1){D[idx].st='mag';D[idx].soldPrice='';D[idx].soldPlat='';D[idx].shipMethod='';D[idx].shipOther='';D[idx].soldAt='';D[idx].dirtyBackup=true;}
+  if(idx!==-1){D[idx].st='mag';D[idx].soldPrice='';D[idx].soldPlat='';D[idx].shipMethod='';D[idx].shipOther='';D[idx].soldAt='';D[idx].labelPrinted=false;D[idx].dirtyBackup=true;}
   await saveDB();closeShipModal();render();
 }
 
 async function togglePers(id){let o=D.find(x=>x.id==id);if(o){o.personal=!o.personal;o.dirtyBackup=true;await saveDB();render();}}
 async function toggleFb(id){let o=D.find(x=>x.id==id);if(o){o.fbDone=!o.fbDone;o.dirtyBackup=true;await saveDB();render();}}
+async function toggleLabelPrinted(id){let o=D.find(x=>x.id==id);if(o){o.labelPrinted=!o.labelPrinted;o.dirtyBackup=true;await saveDB();render();}}
 
 function dataUrlToFile(dataUrl, filename){
   let parts=String(dataUrl||'').split(',');
@@ -1005,7 +1010,7 @@ async function exportPersZIP(){
 
 function exportExcel(){
   if(typeof XLSX==='undefined'){alert('Libreria Excel non caricata');return;}
-  let rows=D.map(o=>({ID:o.id,Stato:o.st,Nome:o.n,Scatola:o.sc,Prezzo:o.prc,VendutoA:o.soldPrice,Piattaforma:o.soldPlat,Spedizione:o.shipMethod,Personale:o.personal?'SI':'NO',ZIP:o.zip?'SI':'NO',Facebook:o.fbDone?'SI':'NO'}));
+  let rows=D.map(o=>({ID:o.id,Stato:o.st,Nome:o.n,Scatola:o.sc,Prezzo:o.prc,VendutoA:o.soldPrice,Piattaforma:o.soldPlat,Spedizione:o.shipMethod,EtichettaStampata:o.labelPrinted?'SI':'NO',Personale:o.personal?'SI':'NO',ZIP:o.zip?'SI':'NO',Facebook:o.fbDone?'SI':'NO'}));
   let ws=XLSX.utils.json_to_sheet(rows);
   let wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,'Inventario');
@@ -1172,11 +1177,31 @@ function render(){
       let safeSc=escHtml(o.sc||'');
       let safePo=escHtml(o.po||'');
       let safePrc=escHtml(o.prc||'-');
+      let safePlat=escHtml(o.soldPlat||'Non indicata');
+      let safeSoldPrice=escHtml(o.soldPrice||'0,00');
+      let safeShipHow=escHtml(o.shipMethod=='Altro'?(o.shipOther||'Altro'):(o.shipMethod||''));
       let descStr=String(o.de||'');
       let shortDesc=escHtml(descStr.slice(0,220)+(descStr.length>220?'...':''));
       let imgs=Array.isArray(o.im)?o.im.filter(s=>typeof s==='string' && s.startsWith('data:image')):[];
       let badgeClass=o.st=='ven'?'sold':(o.st=='ship'?'ship':(o.personal?'pers':(o.zip?'ok':'new')));
       let badgeText=o.st=='ven'?'VENDUTO':(o.st=='ship'?'DA SPEDIRE':(o.personal?'PERSONALE':(o.zip?'IN ZIP':'NUOVO')));
+
+      let shipBlock='';
+      if(o.st=='ship'){
+        let isPrinted=!!o.labelPrinted;
+        shipBlock=`
+          <div class="shipSaleInfo">
+            Venduto su: <b style="color:#38bdf8">${safePlat}</b> • Incasso: <b style="color:#22c55e">${safeSoldPrice} €</b>${safeShipHow?` • Consegna: <b>${safeShipHow}</b>`:''}
+          </div>
+          <div class="shipCheckRow ${isPrinted?'checked':''}" onclick="toggleLabelPrinted(${safeId})" role="checkbox" aria-checked="${isPrinted?'true':'false'}">
+            <div class="shipCheckLeft">
+              <span>Etichetta</span>
+              <span class="shipCheckBox">${isPrinted?'✓':''}</span>
+            </div>
+            <span style="font-size:12px;font-weight:800;color:${isPrinted?'#22c55e':'#f59e0b'}">${isPrinted?'Etichetta stampata':'Da stampare'}</span>
+          </div>
+        `;
+      }
 
       return `
         <div class="card ${o.personal?'pers':''}">
@@ -1190,6 +1215,7 @@ function render(){
               <span class="badge ${badgeClass}">${badgeText}</span>
             </div>
           </div>
+          ${shipBlock}
           <div class="fbCheckRow ${o.fbDone?'checked':''}" onclick="toggleFb(${safeId})" role="checkbox" aria-checked="${o.fbDone?'true':'false'}">
             <div class="fbCheckLeft">
               <span class="fbCheckBox">${o.fbDone?'✓':''}</span>
