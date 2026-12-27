@@ -1,201 +1,41 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L'APP - TINO</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f1115;color:#e5e7eb;padding-bottom:120px}header{position:sticky;top:0;z-index:10;background:#0f1115;border-bottom:1px solid #222;padding:10px;overflow-anchor:none;transform:translateZ(0)}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}input,select,textarea{width:100%;background:#171a23;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin-top:4px}label{font-size:12px;color:#9aa3b2;margin-top:8px;display:block;font-weight:600}.y{background:#facc15;color:#000;font-size:16px;padding:16px}.g{background:#22c55e;color:#000}.b{background:#06b6d4;color:#000}.d{background:#1e222e;color:#fff;border:1px solid #333}.s{background:#2a2e3e;color:#fff;border-radius:8px;border:1px solid #3a3f55;padding:7px 12px;font-size:12px}.c{background:#8b5cf6;color:#fff}.fb{background:#1877F2;color:#fff}.fbDone{background:#22c55e!important;color:#000!important;border:1px solid #16a34a!important}.fbCheckRow,.shipCheckRow,.delPlatRow,.delPhotoRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#141720;border:1px solid #2b3042;cursor:pointer}.fbCheckRow.checked,.shipCheckRow.checked,.delPlatRow.checked{background:#13281b;border-color:#22c55e}.delPhotoRow:hover{background:#26161b;border-color:#ef4444}.fbCheckLeft,.shipCheckLeft,.delPlatLeft,.delPhotoLeft{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#e5e7eb}.fbCheckBox,.shipCheckBox,.delPlatBox,.delPhotoBox{width:20px;height:20px;border-radius:6px;border:2px solid #4b5563;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background:#0f1115;color:#000}.fbCheckRow.checked .fbCheckBox,.shipCheckRow.checked .shipCheckBox,.delPlatRow.checked .delPlatBox{background:#22c55e;border-color:#22c55e;color:#000}.delPhotoBox{border-color:#ef4444;color:#ef4444}.shipSaleInfo{margin-top:8px;padding:8px 10px;border-radius:10px;background:#151822;border:1px solid #2d3448;font-size:12px;color:#cbd5e1}.delFilterBar{display:flex;gap:6px;flex-wrap:wrap;margin:10px}.delFilterBtn{flex:1;min-width:85px;padding:10px 8px;border-radius:12px;font-size:12px;font-weight:800;background:#1e222e;color:#cbd5e1;border:1px solid #333;text-align:center}.delFilterBtn.active{background:#ef4444;color:#fff;border-color:#ef4444}.excel{background:#107C41;color:#fff}.tabs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tab{flex:1;padding:9px 6px;border-radius:12px;text-align:center;font-weight:800;line-height:1.2;font-size:11px;min-width:62px}.tab.a{background:#facc15;color:#000}.tab.i{background:#1e222e;color:#777}.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:16px;padding:12px;margin:10px}.card.pers{border:2px solid #ec4899}.badge{background:#facc15;color:#000;border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px}.badge.ok{background:#22c55e}.badge.new{background:#facc15}.badge.sold{background:#ef4444;color:#fff}.badge.plat{background:#3b82f6;color:#fff}.badge.ship{background:#f59e0b;color:#000}.badge.pers{background:#ec4899;color:#fff}.thumbs{display:flex;gap:6px;overflow:auto;margin-top:6px}.th{position:relative;flex:0 0 70px}.th img{width:70px;height:70px;object-fit:cover;border-radius:8px}.th b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}#m{position:fixed;inset:0;background:#0009;display:none;z-index:99;align-items:flex-end;justify-content:center}#m.o{display:flex}.sh{background:#13151d;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:16px}.hidden{display:none!important}#backupPanel,#monthlyAlertModal,#boxManagerModal,#labelPrintModal,#photoCleanupModal{position:fixed;inset:0;background:#000d;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}#backupPanel.on,#monthlyAlertModal.on,#boxManagerModal.on,#labelPrintModal.on,#photoCleanupModal.on{display:flex}.inner{background:#1e222e;border:1px solid #333;border-radius:16px;padding:16px;width:100%;max-width:640px;max-height:92vh;overflow:auto}.bigBtn{width:100%;display:block;margin-top:8px}.row3{display:flex;gap:5px;margin-top:6px}.row3 button{flex:1;padding:6px 8px;font-size:11px;border-radius:8px}#sellModal{position:fixed;inset:0;background:#000c;z-index:100001;display:none;align-items:center;justify-content:center;padding:14px}#sellModal.on{display:flex}.sellBox{background:#1e222e;border:2px solid #facc15;border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto}.top-small{font-size:11px!important;padding:8px!important}
-#wizardModal{position:fixed;inset:0;background:#0f1115;z-index:100002;display:none;flex-direction:column}#wizardModal.on{display:flex}.wizHeader{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #222;gap:8px}.wizBar{height:6px;background:#1e222e}.wizBar i{display:block;height:100%;background:#facc15;transition:width .3s}.wizBody{flex:1;display:flex;flex-direction:column;overflow:auto;padding:16px;padding-bottom:105px}.wizStep{display:none;flex:1;flex-direction:column}.wizStep.on{display:flex}.platGrid,.shipGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}.platBtn,.shipBtn{width:100%;padding:12px;text-align:left;font-size:14px;font-weight:800;background:#13151d;border:2px solid #333;color:#fff;border-radius:12px}.platBtn.sel{background:#3b82f6;border-color:#3b82f6;color:#fff}.shipBtn.sel{background:#f59e0b;border-color:#f59e0b;color:#000}.wizFooter{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid #333;background:#13151d;z-index:5}
-#shipModal{position:fixed;inset:0;background:#000c;z-index:100005;display:none;align-items:center;justify-content:center;padding:20px}#shipModal.on{display:flex}.shipBox{background:#1e222e;border:2px solid #f59e0b;border-radius:16px;padding:20px;width:100%;max-width:420px}
-#statsModal{position:fixed;inset:0;background:#0f1115;z-index:100003;display:none;overflow:auto}#statsModal.on{display:block}
-.priceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.priceBtn{padding:14px;font-size:20px;font-weight:900;background:#1e222e;border:2px solid #333;color:#fff;border-radius:12px;text-align:center}.priceBtn.sel{background:#facc15;color:#000;border-color:#facc15}
-.chunkRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#13151d;border:1px solid #2b3042;border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}
-.funcDrawer{background:#161923;border:1px solid #2e3346;border-radius:14px;padding:8px;margin-top:8px}
-.funcGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.statBox{background:#1a1d27;border:1px solid #2a2d3a;border-radius:14px;padding:12px}
-.statBox span{font-size:11px;color:#9aa3b2;display:block}
-.statBox b{font-size:20px;color:#facc15;display:block;margin-top:4px}
-.camBox{position:relative;width:100%;background:#000;border-radius:14px;overflow:hidden;border:1px solid #333;min-height:220px;display:flex;align-items:center;justify-content:center}
-.camBox video{width:100%;max-height:260px;object-fit:cover;display:block}
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L'APP - TINO</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f1115;color:#e5e7eb;padding-bottom:120px}header{position:sticky;top:0;z-index:10;background:#0f1115;border-bottom:1px solid #222;padding:10px;overflow-anchor:none;transform:translateZ(0)}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}input,select,textarea{width:100%;background:#171a23;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin-top:4px}label{font-size:12px;color:#9aa3b2;margin-top:8px;display:block;font-weight:600}.y{background:#facc15;color:#000;font-size:16px;padding:16px}.g{background:#22c55e;color:#000}.b{background:#06b6d4;color:#000}.d{background:#1e222e;color:#fff;border:1px solid #333}.s{background:#2a2e3e;color:#fff;border-radius:8px;border:1px solid #3a3f55;padding:7px 12px;font-size:12px}.c{background:#8b5cf6;color:#fff}.fb{background:#1877F2;color:#fff}.fbDone{background:#22c55e!important;color:#000!important;border:1px solid #16a34a!important}.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:16px;padding:12px;margin:10px}.card.pers{border:2px solid #ec4899}.badge{background:#facc15;color:#000;border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px}.badge.ok{background:#22c55e}.badge.sold{background:#ef4444;color:#fff}.badge.ship{background:#f59e0b;color:#000}.badge.pers{background:#ec4899;color:#fff}.badge.cat{background:#8b5cf6;color:#fff}.thumbs{display:flex;gap:6px;overflow:auto;margin-top:6px}.th{position:relative;flex:0 0 70px}.th img{width:70px;height:70px;object-fit:cover;border-radius:8px}.th b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}.hidden{display:none!important}.bigBtn{width:100%;display:block;margin-top:8px}.top-small{font-size:11px!important;padding:8px!important}.tabs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tab{flex:1;padding:9px 6px;border-radius:12px;text-align:center;font-weight:800;line-height:1.2;font-size:11px;min-width:62px}.tab.a{background:#facc15;color:#000}.tab.i{background:#1e222e;color:#777}.funcDrawer{background:#161923;border:1px solid #2e3346;border-radius:14px;padding:8px;margin-top:8px}.funcGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.chunkRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#13151d;border:1px solid #2b3042;border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}#backupPanel,#sellModal,#shipModal,#statsModal,#wizardModal,#m{position:fixed;inset:0;background:#000d;z-index:9999;display:none;align-items:center;justify-content:center;padding:14px}#backupPanel.on,#sellModal.on,#shipModal.on,#statsModal.on,#wizardModal.on,#m.o{display:flex}.inner,.sellBox,.shipBox{background:#1e222e;border:1px solid #333;border-radius:16px;padding:16px;width:100%;max-width:640px;max-height:92vh;overflow:auto}#wizardModal{background:#0f1115;flex-direction:column;padding:0}.wizHeader{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #222;width:100%}.wizBar{height:6px;background:#1e222e;width:100%}.wizBar i{display:block;height:100%;background:#facc15}.wizBody{flex:1;overflow:auto;padding:16px;padding-bottom:96px;width:100%;max-width:640px}.wizStep{display:none;flex-direction:column}.wizStep.on{display:flex}.wizFooter{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;border-top:1px solid #333;background:#13151d}.camBox{position:relative;width:100%;background:#000;border-radius:14px;overflow:hidden;border:1px solid #333;min-height:200px;display:flex;align-items:center;justify-content:center}.camBox video{width:100%;max-height:240px;object-fit:cover}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body>
 
-/* STAMPA ETICHETTE SCATOLE (2 A5 SU 1 A4) */
-#printArea{display:none}
-.labelPreviewWrap{margin-top:12px;display:flex;flex-direction:column;gap:10px;max-height:50vh;overflow:auto}
-.labelSheetPreview{background:#fff;color:#000;border:2px solid #000;border-radius:8px;padding:12px}
-.labelBoxNum{font-size:48px;font-weight:900;line-height:1;margin:0 0 8px 0;border-bottom:2px solid #000;padding-bottom:6px}
-.labelItemList{margin:0;padding-left:18px;font-size:13px;line-height:1.35}
-@media print {
-  @page { size: A4 portrait; margin: 8mm; }
-  body { background:#fff!important; color:#000!important; padding:0!important; margin:0!important; }
-  header, #delPlatFilterWrap, #L, #m, #backupPanel, #monthlyAlertModal, #boxManagerModal, #labelPrintModal, #photoCleanupModal, #wizardModal, #sellModal, #shipModal, #statsModal {
-    display:none!important;
-  }
-  #printArea { display:block!important; }
-  .printLabelCard {
-    box-sizing:border-box;
-    width:100%;
-    height:136mm;
-    border:1.5pt solid #000;
-    padding:6mm 8mm;
-    margin-bottom:4mm;
-    overflow:hidden;
-    page-break-inside:avoid;
-    background:#fff;
-    color:#000;
-  }
-  .printLabelCard:nth-child(2n) {
-    page-break-after:always;
-    break-after:page;
-    margin-bottom:0;
-  }
-  .printBoxHeader {
-    font-size:52pt;
-    font-weight:900;
-    line-height:1;
-    border-bottom:2pt solid #000;
-    padding-bottom:3mm;
-    margin-bottom:4mm;
-  }
-  .printItemsUl {
-    margin:0;
-    padding-left:5mm;
-    font-size:11pt;
-    line-height:1.35;
-  }
-  .printItemsUl li {
-    margin-bottom:1.5mm;
-  }
-}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body>
+<div id="backupPanel" onclick="if(event.target==this)this.classList.remove('on')"><div class="inner"><h2 style="margin:0;color:#facc15">Backup a Blocchi</h2><p id="bpInfo" style="color:#9aa3b2;font-size:13px"></p><div id="bpChunks"></div><button class="d bigBtn" onclick="document.getElementById('backupPanel').classList.remove('on')">Chiudi</button></div></div>
 
-<div id="printArea"></div>
+<div id="sellModal" onclick="if(event.target==this)closeSellModal()"><div class="sellBox"><h3 style="margin:0;color:#facc15">VENDITA</h3><p id="sellItemName" style="font-weight:800"></p><label>Importo (€)</label><input id="sellAmount" type="text" inputmode="numeric" oninput="formatPosInput(this)"><label>Piattaforma</label><select id="sellPlatSel"><option value="Vinted">Vinted</option><option value="Wallapop">Wallapop</option><option value="Subito">Subito</option><option value="Marketplace">Marketplace</option><option value="Pagina FB">Pagina FB</option><option value="Altro">Altro</option></select><label>Consegna</label><input id="sellShipSel" placeholder="Punto Poste / InPost / Ritiro a mano"><div style="display:flex;gap:8px;margin-top:14px"><button class="y" style="flex:1" onclick="confirmSell()">CONFERMA</button><button class="d" style="flex:1" onclick="closeSellModal()">Annulla</button></div></div></div>
 
-<div id="photoCleanupModal" onclick="if(event.target==this) closePhotoCleanupModal()">
-  <div class="inner" style="border:2px solid #ef4444;max-width:460px">
-    <h2 style="margin:0;color:#f87171">🧹 Pulizia Foto (&gt; 2 mesi)</h2>
-    <div id="photoCleanupBody" style="margin-top:12px;font-size:14px;line-height:1.5"></div>
-    <div style="display:flex;gap:8px;margin-top:16px">
-      <button class="d" style="flex:1;padding:12px" onclick="closePhotoCleanupModal()">No, mantieni</button>
-      <button class="y" style="flex:1;padding:12px;background:#ef4444;color:#fff" onclick="confirmPhotoCleanup()">Sì, cancella foto</button>
-    </div>
-  </div>
-</div>
+<div id="shipModal" onclick="if(event.target==this)closeShipModal()"><div class="shipBox"><h3 style="margin:0;color:#f59e0b">DA SPEDIRE</h3><p id="shipItemName" style="font-weight:800"></p><div id="shipItemDetails" style="color:#9aa3b2;font-size:13px"></div><div style="display:flex;gap:8px;margin-top:14px;flex-direction:column"><button class="g" onclick="markShipped()">SEGNA SPEDITO</button><button class="d" onclick="closeShipModal()">Chiudi</button></div></div></div>
 
-<div id="labelPrintModal" onclick="if(event.target==this) closeLabelPrintModal()">
-  <div class="inner" style="border:2px solid #facc15">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h2 style="margin:0;color:#facc15">🖨️ Stampa Etichette Scatole</h2>
-      <button class="d" onclick="closeLabelPrintModal()">Chiudi</button>
-    </div>
-    <p style="font-size:12px;color:#9aa3b2;margin:8px 0 0">Impostato per <b>2 etichette A5 su ogni foglio A4</b>. Include solo gli articoli attivi in magazzino (esclude venduti e da spedire).</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-      <label style="margin-top:0">Da scatola <input id="lblFromBox" type="number" inputmode="numeric" value="1" min="1"></label>
-      <label style="margin-top:0">A scatola <input id="lblToBox" type="number" inputmode="numeric" value="89" min="1"></label>
-    </div>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-      <button class="b" style="flex:1" onclick="previewBoxLabels()">Anteprima</button>
-      <button class="y" style="flex:1;padding:12px" onclick="printBoxLabels()">🖨️ STAMPA</button>
-    </div>
-    <div id="labelPreviewInfo" style="margin-top:10px;font-size:12px;color:#9aa3b2"></div>
-    <div id="labelPreviewList" class="labelPreviewWrap"></div>
-  </div>
-</div>
-
-<div id="monthlyAlertModal" onclick="if(event.target==this) closeMonthlyAlert()">
-  <div class="inner" style="border:2px solid #22c55e;max-width:440px">
-    <h2 style="margin:0;color:#22c55e">📅 Riepilogo Mensile Vendite</h2>
-    <div id="monthlyAlertBody" style="margin-top:12px;font-size:14px;line-height:1.5"></div>
-    <button class="y bigBtn" style="margin-top:16px" onclick="closeMonthlyAlert()">OK, HO CAPITO</button>
-  </div>
-</div>
-
-<div id="boxManagerModal" onclick="if(event.target==this) closeBoxManager()">
-  <div class="inner" style="border:2px solid #facc15">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h2 style="margin:0;color:#facc15">📦 Gestione Scatole</h2>
-      <button class="d" onclick="closeBoxManager()">Chiudi</button>
-    </div>
-    <label style="margin-top:10px">Inserisci numero scatola (es. 12)</label>
-    <div style="display:flex;gap:8px;margin-top:4px">
-      <input id="boxQueryInput" type="number" inputmode="numeric" placeholder="N° scatola..." oninput="renderBoxManager()">
-      <button class="y" style="padding:10px 14px" onclick="renderBoxManager()">Cerca</button>
-      <button class="b" style="padding:10px 14px;white-space:nowrap" onclick="openLabelPrintForCurrentBox()">🖨️ Etichetta</button>
-    </div>
-
-    <div style="margin-top:12px;padding:10px;border-radius:12px;background:#141720;border:1px solid #2d3448">
-      <label style="margin-top:0;color:#38bdf8">Sposta TUTTA la scatola selezionata in un'altra scatola</label>
-      <div style="display:flex;gap:8px;margin-top:6px">
-        <input id="boxTargetAllInput" type="number" inputmode="numeric" placeholder="Nuovo N° scatola...">
-        <button class="b" style="padding:10px 14px;white-space:nowrap" onclick="moveEntireBox()">Sposta Tutto</button>
-      </div>
-    </div>
-
-    <div id="boxManagerSummary" style="margin-top:10px;font-size:12px;color:#9aa3b2"></div>
-    <div id="boxManagerList" style="margin-top:8px"></div>
-  </div>
-</div>
+<div id="statsModal" onclick="if(event.target==this)closeStats()"><div class="inner"><h2 style="margin:0;color:#facc15">Statistiche</h2><div id="statsSummary" style="margin-top:10px"></div><canvas id="chartPlat" style="margin-top:12px"></canvas><button class="d bigBtn" onclick="closeStats()">Chiudi</button></div></div>
 
 <div id="wizardModal">
-  <div class="wizHeader">
-    <div><b id="wizTitle">NUOVO</b> <span id="wizCount" style="color:#9aa3b2;font-size:12px"></span></div>
-    <button class="s" type="button" onclick="closeWizard()">✕ Chiudi</button>
-  </div>
-  <div class="wizBar"><i id="wizProgress"></i></div>
+  <div class="wizHeader"><b>NUOVO ARTICOLO</b><button class="s" type="button" onclick="closeWizard()">✕ Chiudi</button></div>
+  <div class="wizBar"><i id="wizProgress" style="width:25%"></i></div>
   <div class="wizBody">
     <div id="wiz1" class="wizStep on">
       <h2>Foto (max 6)</h2>
-      <div id="camContainer" class="camBox">
-        <video id="camVideo" autoplay playsinline muted></video>
-        <div id="camFallbackMsg" style="padding:14px;text-align:center;font-size:12px;color:#9aa3b2;display:none">Fotocamera diretta non disponibile in questo contesto. Usa il pulsante Galleria/Foto qui sotto.</div>
-      </div>
+      <div class="camBox"><video id="camVideo" autoplay playsinline muted></video></div>
       <div style="display:flex;gap:8px;margin-top:8px">
-        <button id="snapBtn" class="y" style="flex:1;padding:15px" type="button" onclick="snapFromVideo()">📸 SCATTA FOTO</button>
-        <button class="d" style="flex:1;padding:15px" type="button" onclick="document.getElementById('phGalWiz').click()">GALLERIA</button>
+        <button class="y" style="flex:1" type="button" onclick="snapFromVideo()">📸 SCATTA</button>
+        <button class="d" style="flex:1" type="button" onclick="document.getElementById('phGalWiz').click()">GALLERIA</button>
       </div>
-      <div id="wizThumbs" class="thumbs" style="margin-top:10px"></div>
-      <p id="wizNoFoto" style="color:#ef4444;font-size:12px;margin:6px 0">Fai almeno 1 foto (max 6). Se sbagli foto, premi X per eliminarla o INDIETRO.</p>
-      <button id="exitCamBtn" class="g" style="width:100%;padding:15px;margin-top:auto;font-size:15px" type="button" onclick="exitCameraAndNext()">✅ VAI ALLA FASE SUCCESSIVA</button>
+      <div id="wizThumbs" class="thumbs"></div>
+      <button id="runAiBtn" class="c" style="width:100%;margin-top:10px" type="button" onclick="analyzePhotoWithAI()">✨ Analizza Foto & Categoria con Gemini</button>
+      <div id="aiLoading" style="display:none;color:#facc15;font-size:12px;margin-top:6px;text-align:center">Analisi in corso...</div>
       <input id="phGalWiz" type="file" accept="image/*" multiple style="display:none" onchange="wizAddPhotos(this)">
     </div>
-
     <div id="wiz2" class="wizStep">
-      <h2>Scatola</h2>
-      <p style="font-size:12px;color:#9aa3b2;margin-top:0">Scrivi il numero della scatola e premi <b>AVANTI</b>.</p>
-      <label>N° scatola* <input id="wizSc" type="number" inputmode="numeric" enterkeyhint="next" placeholder="12" style="font-size:28px;text-align:center;font-weight:900;padding:18px" onkeydown="if(event.key==='Enter'){event.preventDefault();wizNext();}"></label>
-      <button class="d" style="width:100%;margin-top:12px;padding:16px;border:2px dashed #facc15;color:#facc15" type="button" onclick="wizSetSfuso()">📦 È SFUSO</button>
+      <h2>Scatola & Categoria</h2>
+      <label>N° scatola (o SFUSO)</label><input id="wizSc" placeholder="12">
+      <label>Dove sfuso</label><input id="wizPoSfuso" placeholder="Mensola">
+      <label>Categoria</label><select id="wizCat"></select>
     </div>
-
-    <div id="wiz2b" class="wizStep">
-      <h2>Dove?</h2>
-      <label>Dove si trova sfuso* <input id="wizPoSfuso" enterkeyhint="next" placeholder="Mensola garage" style="font-size:18px;padding:16px" onkeydown="if(event.key==='Enter'){event.preventDefault();wizNext();}"></label>
-    </div>
-
-    <div id="wiz4" class="wizStep">
-      <h2>Incolla da Chat AI</h2>
-      <label style="flex:1;display:flex;flex-direction:column">Incolla qui tutto il blocco:<textarea id="wizAIInput" rows="7" placeholder="Tieni premuto qui per incollare..." style="flex:1;font-size:13px;resize:none" oninput="parseAIInput()"></textarea></label>
-      <label>Titolo (Minuscolo): <input id="wizNome" enterkeyhint="next" style="font-size:18px;padding:12px" onkeydown="if(event.key==='Enter'){event.preventDefault();wizNext();}"></label>
-    </div>
-
-    <div id="wiz5" class="wizStep" style="flex:1">
-      <h2>Descrizione</h2>
-      <label style="flex:1;display:flex;flex-direction:column">Descrizione completa:<textarea id="wizDesc" style="flex:1;width:100%;font-size:14px;resize:none"></textarea></label>
-    </div>
-
-    <div id="wiz6" class="wizStep">
-      <h2>Prezzo & Mercato</h2>
-      <form onsubmit="event.preventDefault();wizNext();">
-        <label>Inserisci importo (stile POS) e premi Invio*
-          <input id="wizPrezzo" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" style="font-size:28px;text-align:center;font-weight:900;padding:14px;border:2px solid #facc15" oninput="formatPosInput(this)" onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();wizNext();}">
-        </label>
-        <button type="submit" style="display:none"></button>
-      </form>
-      <div class="priceGrid">
-        <button type="button" class="priceBtn" onclick="wizSetPrice(5)">5,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(8)">8,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(10)">10,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(12)">12,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(15)">15,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(20)">20,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(25)">25,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(30)">30,00€</button>
-        <button type="button" class="priceBtn" onclick="wizSetPrice(50)">50,00€</button>
-      </div>
-      <label style="color:#facc15;margin-top:16px">Analisi di Mercato (estratta automaticamente):<textarea id="wizMarket" rows="4" placeholder="L'analisi di mercato apparirà qui..." style="font-size:13px;border:2px solid #facc15;background:#171a23"></textarea></label>
+    <div id="wiz3" class="wizStep">
+      <h2>Dettagli</h2>
+      <label>Titolo</label><input id="wizNome">
+      <label>Descrizione</label><textarea id="wizDesc" rows="4"></textarea>
+      <label>Prezzo (€)</label><input id="wizPrezzo" type="text" inputmode="numeric" oninput="formatPosInput(this)">
+      <label>Analisi Mercato</label><textarea id="wizMarket" rows="3"></textarea>
     </div>
   </div>
   <div class="wizFooter">
@@ -204,1717 +44,214 @@
   </div>
 </div>
 
-<div id="sellModal" onclick="if(event.target==this) closeSellModal()">
-  <div class="sellBox">
-    <h3 style="margin:0;color:#facc15">VENDITA</h3>
-    <p id="sellItemName" style="font-weight:800;margin:8px 0"></p>
-
-    <label>1. Importo venduto (€)*</label>
-    <input id="sellAmount" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" style="font-size:26px;padding:12px;border:2px solid #facc15;text-align:center;font-weight:900" oninput="formatPosInput(this)" onfocus="this.select()">
-
-    <label style="margin-top:12px">2. Dove l'hai venduto?*</label>
-    <div id="platList" class="platGrid">
-      <button type="button" class="platBtn" data-plat="Vinted" onclick="selPlat(this)">Vinted</button>
-      <button type="button" class="platBtn" data-plat="Wallapop" onclick="selPlat(this)">Wallapop</button>
-      <button type="button" class="platBtn" data-plat="Subito" onclick="selPlat(this)">Subito</button>
-      <button type="button" class="platBtn" data-plat="Marketplace" onclick="selPlat(this)">Marketplace</button>
-      <button type="button" class="platBtn" data-plat="Pagina FB" onclick="selPlat(this)">Pagina FB</button>
-      <button type="button" class="platBtn" data-plat="Altro" onclick="selPlat(this)">Altro</button>
-    </div>
-
-    <div id="shipStep" style="margin-top:14px;border-top:1px solid #333;padding-top:10px">
-      <label style="margin-top:0;color:#f59e0b">3. Spedito con / Consegna*</label>
-      <div class="shipGrid">
-        <button type="button" class="shipBtn" data-ship="Punto Poste" onclick="selShip(this)">📦 Punto Poste</button>
-        <button type="button" class="shipBtn" data-ship="InPost" onclick="selShip(this)">📦 InPost</button>
-        <button type="button" class="shipBtn" data-ship="Ritiro a mano" onclick="selShip(this)">🤝 Ritiro a mano</button>
-        <button type="button" class="shipBtn" data-ship="Altro" onclick="selShip(this)">✏️ Altro</button>
-      </div>
-      <input id="shipOther" placeholder="Specifica corriere o modalità..." style="display:none;margin-top:8px">
-    </div>
-
-    <div style="display:flex;gap:8px;margin-top:16px">
-      <button type="button" class="y" style="flex:1;padding:14px" onclick="confirmSell()">CONFERMA -> DA SPEDIRE</button>
-      <button type="button" class="d" style="flex:1;padding:14px" onclick="closeSellModal()">Annulla</button>
-    </div>
-  </div>
-</div>
-
-<div id="shipModal" onclick="if(event.target==this) closeShipModal()"><div class="shipBox"><h3 style="margin:0;color:#f59e0b">DA SPEDIRE</h3><p id="shipItemName" style="font-weight:800;margin:10px 0"></p><div id="shipItemDetails" style="color:#9aa3b2;font-size:13px"></div><div id="shipItemPics" class="thumbs"></div><p id="shipItemHow" style="margin-top:10px;font-weight:900;color:#facc15"></p><div style="display:flex;gap:8px;margin-top:14px;flex-direction:column"><button class="g" style="width:100%;padding:14px" onclick="markShipped()">✅ SEGNA COME SPEDITO</button><button class="c" style="width:100%;padding:14px" onclick="cancelShipToMag()">↩️ ANNULLA SPEDIZIONE -> TORNA IN MAGAZZINO</button><button class="d" style="width:100%;padding:12px" onclick="closeShipModal()">Chiudi</button></div></div></div>
-
-<div id="statsModal">
-  <div style="padding:12px;position:sticky;top:0;background:#0f1115;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;z-index:5">
-    <h2 style="margin:0;color:#facc15">Statistiche & Valore</h2>
-    <button class="d" onclick="closeStats()">CHIUDI</button>
-  </div>
-  <div style="padding:12px">
-    <div id="statsSummary"></div>
-    <div class="card" id="statsAnnualBox"></div>
-    <div class="card"><h3>Dove hai venduto</h3><canvas id="chartPlat"></canvas></div>
-    <div class="card"><h3>Venduto per Mese (da Ott 2026)</h3><canvas id="chartMonth"></canvas></div>
-    <div id="statsDetails"></div>
-  </div>
-</div>
-
-<div id="backupPanel" onclick="if(event.target==this) this.classList.remove('on')"><div class="inner"><h2 style="margin:0;color:#facc15">Backup a Blocchi (con Foto)</h2><p id="bpInfo" style="color:#9aa3b2;font-size:13px"></p><div id="bpChunks"></div><div id="bpActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="d" style="flex:1" onclick="document.getElementById('backupPanel').classList.remove('on')">Chiudi</button></div></div></div>
+<div id="m" onclick="if(event.target==this)closeModal()"><div class="inner"><h2 style="margin:0">Modifica</h2><label>Nome</label><input id="n"><label>Categoria</label><select id="catEdit"></select><label>Scatola</label><input id="sc"><label>Prezzo</label><input id="prc"><label>Descrizione</label><textarea id="de" rows="4"></textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="y" style="flex:1" onclick="saveItem()">SALVA</button><button class="d" style="flex:1" onclick="closeModal()">Annulla</button></div></div></div>
 
 <header>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-    <div>
-      <h1 style="margin:0;font-size:20px">L'APP - TINO</h1>
-      <div style="margin-top:2px;font-size:11px;color:#22c55e">Memoria illimitata • ZIP + Backup Nuovi Auto</div>
-    </div>
-    <div style="background:#1a1d27;border:1px solid #333;border-radius:12px;padding:6px 10px;text-align:right">
-      <span style="font-size:10px;color:#9aa3b2;display:block">SCATOLE TOTALI</span>
-      <b id="boxTotalBadge" style="font-size:16px;color:#facc15">0</b>
-    </div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div><h1 style="margin:0;font-size:20px">L'APP - TINO</h1><div style="font-size:11px;color:#22c55e">Gemini AI + IndexedDB + ZIP</div></div>
+    <div style="background:#1a1d27;border:1px solid #333;border-radius:12px;padding:6px 10px;text-align:right"><span style="font-size:10px;color:#9aa3b2">SCATOLE</span><b id="boxTotalBadge" style="display:block;font-size:16px;color:#facc15">0</b></div>
   </div>
-
-  <button class="y bigBtn" onclick="openModal(null)" style="padding:13px">+ NUOVO ARTICOLO</button>
-
-  <button class="d bigBtn" onclick="toggleFuncDrawer()" style="padding:11px;border:1px solid #3b4258;display:flex;justify-content:space-between;align-items:center">
-    <span>⚙️ FUNZIONALITÀ</span>
-    <span id="funcArrow" style="color:#facc15">▼</span>
-  </button>
-
+  <button class="y bigBtn" onclick="openWizard()">+ NUOVO ARTICOLO</button>
+  <button class="d bigBtn" onclick="toggleFuncDrawer()" style="display:flex;justify-content:space-between;align-items:center"><span>⚙️ FUNZIONALITÀ</span><span id="funcArrow" style="color:#facc15">▼</span></button>
   <div id="funcDrawer" class="funcDrawer hidden">
+    <div style="background:#1e222e;padding:10px;border-radius:10px;margin-bottom:8px">
+      <label style="margin-top:0;color:#facc15">🔑 API Key Gemini</label>
+      <input id="geminiApiKeyInput" type="password" placeholder="Incolla chiave AI Studio...">
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="g top-small" style="flex:1" onclick="saveGeminiKey()">Salva Key</button>
+        <button class="c top-small" style="flex:1" onclick="classifyExistingCatalog()">Riclassifica Tutti</button>
+      </div>
+    </div>
     <div class="funcGrid">
       <button class="g top-small" onclick="openChunkBackup()">BACKUP BLOCCHI</button>
-      <button class="b top-small" onclick="exportAllZIPSmart()">ZIP NUOVI (+ JSON)</button>
-      <button class="d top-small" onclick="document.getElementById('restoreFile').click()">RIPRISTINA MULTIPLO</button>
-      <button class="excel top-small" onclick="exportExcel()">EXPORT EXCEL</button>
-      <button class="excel top-small" onclick="exportSoldSummaryExcel()">📤 EXPORT VENDUTI</button>
-      <button class="y top-small" onclick="openBoxManager()">📦 SCATOLE</button>
-      <button class="y top-small" onclick="openLabelPrintModal()">🖨️ ETICHETTE</button>
-      <button class="c top-small" style="background:#ec4899;color:#fff" onclick="exportPersZIP()">⭐ ZIP PERS. NUOVI</button>
-      <button class="d top-small" onclick="checkOldSoldPhotos(true)">🧹 FOTO &gt; 2 MESI</button>
-      <button class="d top-small" onclick="doCompress()">Libera Spazio</button>
-      <button class="d top-small" onclick="resetZipFlag()">Reset ZIP</button>
-      <button class="y top-small" onclick="openStats()">📊 STATISTICHE</button>
-      <button class="d top-small" onclick="openMonthlyAlert(true)">📅 RIEPILOGO MESE</button>
+      <button class="b top-small" onclick="exportAllZIPSmart()">ZIP NUOVI</button>
+      <button class="d top-small" onclick="document.getElementById('restoreFile').click()">RIPRISTINA</button>
+      <button class="d top-small" style="background:#107C41" onclick="exportExcel()">EXPORT EXCEL</button>
+      <button class="y top-small" onclick="openStats()">STATISTICHE</button>
+      <button class="d top-small" onclick="resetZipFlag()">RESET ZIP</button>
     </div>
     <input id="restoreFile" type="file" accept=".json" multiple style="display:none" onchange="doRestoreFile(this)">
   </div>
-
   <div id="quota" style="margin-top:8px;font-size:11px;color:#fbbf24"></div>
-  <input id="q" placeholder="Cerca articolo, scatola, descrizione..." oninput="onSearchInput()" style="margin-top:8px">
-
+  <input id="q" placeholder="Cerca articolo, scatola, categoria..." oninput="render()" style="margin-top:8px">
   <div class="tabs">
     <div id="tMag" class="tab a" onclick="setTab('mag')">Da Scaricare<br><span id="cMag">0</span></div>
-    <div id="tAll" class="tab i" onclick="setTab('all')">TUTTO<br>MAGAZZINO<br><span id="cAll">0</span></div>
-    <div id="tPers" class="tab i" onclick="setTab('pers')">⭐ PERSONALE<br><span id="cPers">0</span></div>
+    <div id="tAll" class="tab i" onclick="setTab('all')">Magazzino<br><span id="cAll">0</span></div>
+    <div id="tPers" class="tab i" onclick="setTab('pers')">Personale<br><span id="cPers">0</span></div>
     <div id="tShip" class="tab i" onclick="setTab('ship')">Da Spedire<br><span id="cShip">0</span></div>
-    <div id="tDel" class="tab i" onclick="setTab('del')">Da Cancellare<br><span id="cDel">0</span></div>
-    <div id="tVen" class="tab i" onclick="setTab('ven')">Venduti<br><span id="cVen">0</span><br><span id="totVen" style="display:block;white-space:nowrap;font-size:10px;color:#22c55e"></span></div>
+    <div id="tVen" class="tab i" onclick="setTab('ven')">Venduti<br><span id="cVen">0</span></div>
   </div>
 </header>
 
-<div id="delPlatFilterWrap" class="delFilterBar hidden"></div>
 <div id="L"></div>
 
-<div id="m" onclick="if(event.target==this) closeModal()">
-  <div class="sh">
-    <h2 id="mt" style="margin:0">Modifica</h2>
-    <label>Nome* <input id="n"></label>
-    <label>Tipo* <select id="tipo" onchange="onTipoChange()"><option value="SCATOLA">IN SCATOLA</option><option value="SFUSO">SFUSO</option></select></label>
-    <div id="boxScatola"><label>N Scatola* <input id="sc" type="number"></label></div>
-    <div id="boxPosSfuso" class="hidden"><label>Dove sfuso* <input id="poSfuso"></label></div>
-    <label>Foto (max 6)
-      <div style="display:flex;gap:8px;margin-top:4px">
-        <button class="y" style="flex:1" onclick="document.getElementById('phCam').click()">Scatta</button>
-        <button class="d" style="flex:1" onclick="document.getElementById('phGal').click()">Galleria</button>
-      </div>
-      <input id="phCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="addPhotos(this)">
-      <input id="phGal" type="file" accept="image/*" multiple style="display:none" onchange="addPhotos(this)">
-      <div id="th" class="thumbs"></div>
-    </label>
-    <label>Descrizione <textarea id="de" rows="4"></textarea></label>
-    <label style="color:#facc15">Analisi di Mercato <textarea id="marketInfo" rows="3"></textarea></label>
-    <label>Prezzo <input id="prc"></label>
-    <label>Note <input id="no"></label>
-    <div style="display:flex;gap:8px;margin-top:14px">
-      <button class="y" style="flex:1" onclick="saveItem()">SALVA</button>
-      <button class="d" style="flex:1" onclick="closeModal()">Annulla</button>
-    </div>
-  </div>
-</div>
-
 <script>
-const CHUNK_SIZE = 15;
-const MAX_PHOTOS = 6;
-const TWO_MONTHS_MS = 60 * 24 * 60 * 60 * 1000;
-const TARGET_DEL_PLATS = ['Vinted', 'Wallapop', 'Subito'];
-const FB_PROMO_TEXT = `VISITA LA PAGINA FACEBOOK "DI TUTTO UN PO'" per vedere tutti gli articoli e non perderti le novità in arrivo. Acquista più prodotti per risparmiare sui costi di spedizione.`;
+const CHUNK_SIZE=15,MAX_PHOTOS=6,GEMINI_KEY_STORAGE='tino_gemini_api_key';
+const TINO_CATEGORIES=['Elettronica','Giochi','Giochi per console','Indumenti','Casa','Collezionismo','Altro'];
+let D=[],DB=null,TAB='mag',EDIT_ID=null,SELL_ID=null,SHIP_ID=null,curIm=[],CAM_STREAM=null,chartPlatObj=null;
+let WIZ={im:[],sc:'',poSfuso:'',cat:'Altro',nome:'',desc:'',prezzo:'',market:''},WIZ_STEP=1;
 
-let D=[],DB=null,TAB='mag',EDIT_ID=null,curIm=[],SELL_ID=null,SELL_PLAT='',SELL_SHIP='';
-let WIZ={im:[],sc:'',poSfuso:'',isSfuso:false,nome:'',desc:'',market:'',prezzo:''};
-let WIZ_STEP=1,WIZ_HISTORY=[],chartPlatObj=null,chartMonthObj=null,SHIP_VIEW_ID=null;
-let CAM_STREAM=null,RENDER_LIMIT=25,DEL_PLAT_FILTER='ALL',SEARCH_TIMER=null;
-let PENDING_CLEANUP_IDS=[];
+function populateCategories(){
+  const opts=TINO_CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+  document.getElementById('wizCat').innerHTML=opts;
+  document.getElementById('catEdit').innerHTML=opts;
+}
+populateCategories();
 
-function onSearchInput(){
-  RENDER_LIMIT=25;
-  if(SEARCH_TIMER)clearTimeout(SEARCH_TIMER);
-  SEARCH_TIMER=setTimeout(()=>{render();},60);
+function escHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function parseEuro(v){let s=String(v||'').replace(/[^\d,.-]/g,'').replace(',','.');let n=parseFloat(s);return isNaN(n)?0:n;}
+function formatPosInput(el){let d=String(el.value||'').replace(/\D/g,'');if(!d){el.value='';return;}d=d.replace(/^0+/,'')||'0';while(d.length<3)d='0'+d;el.value=d.slice(0,-2)+','+d.slice(-2);}
+function toggleFuncDrawer(){let h=document.getElementById('funcDrawer').classList.toggle('hidden');document.getElementById('funcArrow').textContent=h?'▼':'▲';}
+
+function saveGeminiKey(){
+  const k=(document.getElementById('geminiApiKeyInput').value||'').trim();
+  if(!k){alert('Inserisci una chiave API valida.');return;}
+  localStorage.setItem(GEMINI_KEY_STORAGE,k);
+  alert('API Key salvata in locale.');
+}
+function getGeminiKey(){return (localStorage.getItem(GEMINI_KEY_STORAGE)||'').trim();}
+
+async function callGeminiJson(promptText, base64Jpeg){
+  const key=getGeminiKey();
+  if(!key)throw new Error('Salva prima la API Key in ⚙️ FUNZIONALITÀ.');
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+  const parts=[{text:promptText}];
+  if(base64Jpeg)parts.push({inline_data:{mime_type:'image/jpeg',data:base64Jpeg}});
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data?.error?.message||'Errore API Gemini');
+  const txt=data?.candidates?.[0]?.content?.parts?.[0]?.text||'{}';
+  return JSON.parse(txt.replace(/```json|```/g,'').trim());
 }
 
-function escHtml(v){
-  return String(v==null?'':v)
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;');
+async function analyzePhotoWithAI(){
+  if(!WIZ.im.length){alert('Scatta o carica almeno una foto.');return;}
+  const btn=document.getElementById('runAiBtn'),load=document.getElementById('aiLoading');
+  btn.disabled=true;load.style.display='block';
+  try{
+    const b64=WIZ.im[0].split(',')[1];
+    const prompt=`Classifica in una di queste categorie: ${TINO_CATEGORIES.join(', ')}. Rispondi solo JSON: {"categoria":"","titolo":"","descrizione":"","prezzo_euro":0,"analisi_mercato":""}`;
+    const r=await callGeminiJson(prompt,b64);
+    WIZ.cat=TINO_CATEGORIES.includes(r.categoria)?r.categoria:'Altro';
+    document.getElementById('wizCat').value=WIZ.cat;
+    if(r.titolo)document.getElementById('wizNome').value=String(r.titolo).toLowerCase();
+    if(r.descrizione)document.getElementById('wizDesc').value=String(r.descrizione);
+    if(Number(r.prezzo_euro)>0)document.getElementById('wizPrezzo').value=Number(r.prezzo_euro).toFixed(2).replace('.',',');
+    if(r.analisi_mercato)document.getElementById('wizMarket').value=String(r.analisi_mercato);
+    alert('Categoria riconosciuta: '+WIZ.cat);
+  }catch(e){alert('Errore IA: '+e.message);}
+  finally{btn.disabled=false;load.style.display='none';}
 }
 
-function getRequiredDelPlats(soldPlat){
-  let norm=String(soldPlat||'').trim().toLowerCase();
-  return TARGET_DEL_PLATS.filter(p=>p.toLowerCase()!==norm);
-}
-
-function getPendingDelPlats(o){
-  if(!o || (o.st!=='ship' && o.st!=='ven'))return [];
-  let req=getRequiredDelPlats(o.soldPlat);
-  let doneMap=(o.delDone && typeof o.delDone==='object')?o.delDone:{};
-  return req.filter(p=>!doneMap[p]);
-}
-
-function getSaleDateObj(o){
-  let iso=o.soldAt||o.shippedAt||'';
-  let dt=iso?new Date(iso):new Date(Number(o.id)||Date.now());
-  return isNaN(dt.getTime())?new Date():dt;
+async function classifyExistingCatalog(){
+  const targets=D.filter(o=>!o.cat);
+  if(!targets.length){alert('Tutti gli articoli hanno già una categoria.');return;}
+  if(!confirm(`Classificare ${targets.length} articoli senza categoria?`))return;
+  for(const o of targets){
+    try{
+      const b64=Array.isArray(o.im)&&o.im[0]?o.im[0].split(',')[1]:'';
+      const prompt=`Articolo: "${o.n||''}" - "${(o.de||'').slice(0,180)}". Categorie: ${TINO_CATEGORIES.join(', ')}. Rispondi solo JSON: {"categoria":""}`;
+      const r=await callGeminiJson(prompt,b64);
+      o.cat=TINO_CATEGORIES.includes(r.categoria)?r.categoria:'Altro';
+    }catch(_){}
+  }
+  await saveDB();render();alert('Riclassificazione completata.');
 }
 
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('inventario_v6_db',1);r.onupgradeneeded=e=>{try{e.target.result.createObjectStore('beni',{keyPath:'id'});}catch{}};r.onsuccess=e=>{DB=e.target.result;res(DB);};r.onerror=rej;});}
-
-async function loadDB(){
-  await openDB();
-  return new Promise((res)=>{
-    let tx=DB.transaction('beni','readonly');
-    let store=tx.objectStore('beni');
-    let req=store.getAll();
-    req.onsuccess=async()=>{
-      D=Array.isArray(req.result)?req.result:[];
-      let need=false;
-      D.forEach((o,idx)=>{
-        if(!o || typeof o!=='object')return;
-        if(o.id===undefined || o.id===null || o.id===''){o.id=Date.now()+idx;need=true;}
-        if(o.zip==undefined){o.zip=false;need=true;}
-        if(o.zipPers==undefined){o.zipPers=false;need=true;}
-        if(o.personal==undefined){o.personal=false;need=true;}
-        if(o.soldPrice==undefined){o.soldPrice='';need=true;}
-        if(o.soldPlat==undefined){o.soldPlat='';need=true;}
-        if(o.shipMethod==undefined){o.shipMethod='';need=true;}
-        if(o.shipOther==undefined){o.shipOther='';need=true;}
-        if(o.soldAt==undefined){o.soldAt='';need=true;}
-        if(o.shippedAt==undefined){o.shippedAt='';need=true;}
-        if(o.labelPrinted==undefined){o.labelPrinted=false;need=true;}
-        if(!o.delDone || typeof o.delDone!=='object'){
-          o.delDone={};
-          if(o.st==='ven'){
-            getRequiredDelPlats(o.soldPlat).forEach(p=>{o.delDone[p]=true;});
-          }
-          need=true;
-        }
-        if(o.st==undefined){o.st='mag';need=true;}
-        if(o.marketInfo==undefined){o.marketInfo='';need=true;}
-        if(o.fbDone==undefined){o.fbDone=false;need=true;}
-        if(o.dirtyBackup==undefined){o.dirtyBackup=true;need=true;}
-      });
-      D=D.filter(o=>o && typeof o==='object');
-      updQuota();
-      render();
-      checkFirstOfMonthNotice();
-      setTimeout(()=>checkOldSoldPhotos(false),350);
-      if(need)await saveDB();
-      res();
-    };
-    req.onerror=()=>{D=[];render();res();};
-  });
-}
-
-/* ====== PULIZIA RETROATTIVA FOTO (> 2 MESI) ====== */
-function checkOldSoldPhotos(manual=false){
-  let now=Date.now();
-  let candidates=D.filter(o=>{
-    if(!o || o.st!=='ven')return false;
-    if(!Array.isArray(o.im) || o.im.length===0)return false;
-    let dt=getSaleDateObj(o);
-    return (now - dt.getTime()) >= TWO_MONTHS_MS;
-  });
-  if(!candidates.length){
-    if(manual)alert('Nessuna foto da rimuovere: non ci sono articoli venduti da più di 2 mesi con immagini salvate.');
-    return;
-  }
-  PENDING_CLEANUP_IDS=candidates.map(x=>x.id);
-  let totalPhotos=candidates.reduce((s,o)=>s+(Array.isArray(o.im)?o.im.length:0),0);
-  let previewList=candidates.slice(0,8).map(o=>{
-    let dStr=getSaleDateObj(o).toLocaleDateString('it-IT');
-    return `<li><b>${escHtml(o.n||'Articolo')}</b> (${dStr})</li>`;
-  }).join('');
-  let moreNote=candidates.length>8?`<p style="font-size:12px;color:#9aa3b2;margin:6px 0 0">...e altri ${candidates.length-8} articoli.</p>`:'';
-
-  document.getElementById('photoCleanupBody').innerHTML=`
-    <p style="margin:0 0 8px">Trovati <b>${candidates.length}</b> articoli venduti da più di 2 mesi (${totalPhotos} foto totali).</p>
-    <p style="margin:0 0 8px;color:#cbd5e1;font-size:13px">Vuoi eliminare solo le <b>foto</b> mantenendo tutti i testi (nome, prezzo, data, piattaforma) per alleggerire l'app?</p>
-    <ul style="margin:0;padding-left:18px;font-size:12px;color:#9aa3b2;max-height:140px;overflow:auto">${previewList}</ul>
-    ${moreNote}
-  `;
-  document.getElementById('photoCleanupModal').classList.add('on');
-}
-
-function closePhotoCleanupModal(){
-  PENDING_CLEANUP_IDS=[];
-  document.getElementById('photoCleanupModal').classList.remove('on');
-}
-
-async function confirmPhotoCleanup(){
-  if(!PENDING_CLEANUP_IDS.length){closePhotoCleanupModal();return;}
-  let idSet=new Set(PENDING_CLEANUP_IDS);
-  let count=0;
-  D.forEach(o=>{
-    if(idSet.has(o.id) && Array.isArray(o.im) && o.im.length>0){
-      o.im=[];
-      o.dirtyBackup=true;
-      count++;
-    }
-  });
-  await saveDB();
-  closePhotoCleanupModal();
-  render();
-  alert(`Pulizia completata: eliminate le foto di ${count} articoli venduti da oltre 2 mesi.`);
-}
-
-/* ====== STAMPA ETICHETTE SCATOLE (2 A5 SU 1 A4) ====== */
-function getMaxBoxNumber(){
-  let boxNums=D.map(x=>parseInt(x.sc,10)).filter(n=>!isNaN(n)&&n>0);
-  return boxNums.length?Math.max(...boxNums):89;
-}
-
-function openLabelPrintModal(){
-  let maxB=getMaxBoxNumber();
-  document.getElementById('lblFromBox').value=1;
-  document.getElementById('lblToBox').value=maxB;
-  document.getElementById('labelPrintModal').classList.add('on');
-  previewBoxLabels();
-}
-
-function openLabelPrintForCurrentBox(){
-  let raw=String(document.getElementById('boxQueryInput').value||'').trim();
-  if(!raw){
-    openLabelPrintModal();
-    return;
-  }
-  closeBoxManager();
-  document.getElementById('lblFromBox').value=raw;
-  document.getElementById('lblToBox').value=raw;
-  document.getElementById('labelPrintModal').classList.add('on');
-  previewBoxLabels();
-}
-
-function closeLabelPrintModal(){
-  document.getElementById('labelPrintModal').classList.remove('on');
-}
-
-function collectBoxLabelsData(){
-  let from=parseInt(document.getElementById('lblFromBox').value,10)||1;
-  let to=parseInt(document.getElementById('lblToBox').value,10)||from;
-  if(to<from){let tmp=from;from=to;to=tmp;}
-  let result=[];
-  for(let b=from;b<=to;b++){
-    let activeItems=D.filter(o=>o && o.st==='mag' && String(o.sc||'').trim()===String(b));
-    result.push({box:b, items:activeItems});
-  }
-  return result;
-}
-
-function previewBoxLabels(){
-  let data=collectBoxLabelsData();
-  let sheets=Math.ceil(data.length/2);
-  document.getElementById('labelPreviewInfo').innerHTML=`Selezionate <b>${data.length}</b> etichette (<b>${sheets}</b> fogli A4 da stampare).`;
-  document.getElementById('labelPreviewList').innerHTML=data.slice(0,12).map(d=>{
-    let ul=d.items.length
-      ? d.items.map(it=>`<li>${escHtml(it.n||'Senza nome')}</li>`).join('')
-      : '<li><em>Nessun articolo attivo in magazzino</em></li>';
-    return `<div class="labelSheetPreview"><div class="labelBoxNum">${d.box}</div><ul class="labelItemList">${ul}</ul></div>`;
-  }).join('')+(data.length>12?`<div style="font-size:12px;color:#9aa3b2;text-align:center">...e altre ${data.length-12} etichette pronte per la stampa.</div>`:'');
-}
-
-function printBoxLabels(){
-  let data=collectBoxLabelsData();
-  if(!data.length){alert('Seleziona un intervallo valido di scatole.');return;}
-  let printArea=document.getElementById('printArea');
-  printArea.innerHTML=data.map(d=>{
-    let ul=d.items.length
-      ? d.items.map(it=>`<li>${escHtml(it.n||'Senza nome')}</li>`).join('')
-      : '<li><em>Scatola vuota / tutto venduto</em></li>';
-    return `<div class="printLabelCard"><div class="printBoxHeader">${d.box}</div><ul class="printItemsUl">${ul}</ul></div>`;
-  }).join('');
-  window.print();
-}
-
-function checkFirstOfMonthNotice(){
-  let now=new Date();
-  if(now.getDate()!==1)return;
-  let ymKey=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  let seenKey='tino_monthly_alert_seen_'+ymKey;
-  if(localStorage.getItem(seenKey))return;
-  localStorage.setItem(seenKey,'1');
-  openMonthlyAlert(false);
-}
-
-function openMonthlyAlert(manual=false){
-  let now=new Date();
-  let curYear=now.getFullYear();
-  let prevMonthDate=new Date(curYear, now.getMonth()-1, 1);
-  let prevYear=prevMonthDate.getFullYear();
-  let prevMonth=prevMonthDate.getMonth();
-
-  let venItems=D.filter(x=>x.st==='ven');
-  let prevMonthTotal=0;
-  let curYearTotal=0;
-
-  venItems.forEach(o=>{
-    let dt=getSaleDateObj(o);
-    let amt=parseEuro(o.soldPrice);
-    if(dt.getFullYear()===prevYear && dt.getMonth()===prevMonth){
-      prevMonthTotal+=amt;
-    }
-    if(dt.getFullYear()===curYear){
-      curYearTotal+=amt;
-    }
-  });
-
-  let prevMonthLabel=prevMonthDate.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
-  let headerNote=(now.getDate()===1 && !manual)
-    ? `<p style="margin:0 0 10px;color:#facc15;font-weight:800">Oggi è il 1° del mese! Ecco il tuo punto sulle vendite:</p>`
-    : `<p style="margin:0 0 10px;color:#9aa3b2;font-size:12px">Riepilogo al ${now.toLocaleDateString('it-IT')}</p>`;
-
-  document.getElementById('monthlyAlertBody').innerHTML=`
-    ${headerNote}
-    <div class="chunkRow">
-      <div>
-        <span style="font-size:12px;color:#9aa3b2">Totale mese scorso (${escHtml(prevMonthLabel)})</span><br>
-        <b style="font-size:20px;color:#38bdf8">${prevMonthTotal.toFixed(2)} €</b>
-      </div>
-    </div>
-    <div class="chunkRow">
-      <div>
-        <span style="font-size:12px;color:#9aa3b2">Totale aggiornato anno corrente (${curYear})</span><br>
-        <b style="font-size:20px;color:#22c55e">${curYearTotal.toFixed(2)} €</b>
-      </div>
-    </div>
-  `;
-  document.getElementById('monthlyAlertModal').classList.add('on');
-}
-
-function closeMonthlyAlert(){
-  document.getElementById('monthlyAlertModal').classList.remove('on');
-}
-
-function openBoxManager(){
-  document.getElementById('boxManagerModal').classList.add('on');
-  renderBoxManager();
-}
-
-function closeBoxManager(){
-  document.getElementById('boxManagerModal').classList.remove('on');
-}
-
-function renderBoxManager(){
-  let rawBox=String(document.getElementById('boxQueryInput').value||'').trim();
-  let summaryEl=document.getElementById('boxManagerSummary');
-  let listEl=document.getElementById('boxManagerList');
-
-  let boxCounts={};
-  D.forEach(o=>{
-    let k=String(o.sc||'').trim();
-    if(k && k!=='SFUSO'){boxCounts[k]=(boxCounts[k]||0)+1;}
-  });
-  let boxKeys=Object.keys(boxCounts).sort((a,b)=>(Number(a)||0)-(Number(b)||0));
-
-  if(!rawBox){
-    summaryEl.innerHTML=`Scatole attive: <b>${boxKeys.length}</b> (${boxKeys.map(k=>`#${k} [${boxCounts[k]}]`).join(', ')||'nessuna'})`;
-    listEl.innerHTML='<div class="card" style="margin:0;color:#9aa3b2">Inserisci un numero di scatola per vedere il contenuto.</div>';
-    return;
-  }
-
-  let matches=D.filter(o=>String(o.sc||'').trim()===rawBox);
-  summaryEl.innerHTML=`Scatola <b>#${escHtml(rawBox)}</b>: <b>${matches.length}</b> oggetti`;
-
-  if(!matches.length){
-    listEl.innerHTML='<div class="card" style="margin:0;color:#9aa3b2">Nessun oggetto trovato in questa scatola.</div>';
-    return;
-  }
-
-  listEl.innerHTML=matches.map(o=>{
-    let safeId=Number(o.id)||0;
-    let safeName=escHtml(o.n||'Senza nome');
-    let safeSt=escHtml(o.st||'mag');
-    return `
-      <div class="chunkRow">
-        <div style="flex:1;min-width:170px">
-          <b>${safeName}</b> <span class="badge">${safeSt.toUpperCase()}</span><br>
-          <span style="font-size:12px;color:#9aa3b2">Prezzo: ${escHtml(o.prc||'-')}</span>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <input id="moveBox_${safeId}" type="number" inputmode="numeric" placeholder="Scatola" style="width:82px;margin:0;padding:7px">
-          <button class="g s" onclick="moveSingleItemBox(${safeId})">Sposta</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-async function moveSingleItemBox(id){
-  let inp=document.getElementById('moveBox_'+id);
-  let target=inp?String(inp.value||'').trim():'';
-  if(!target){alert('Inserisci il numero della scatola di destinazione');return;}
-  let o=D.find(x=>x.id==id);
-  if(!o)return;
-  o.sc=target;
-  o.po='';
-  o.dirtyBackup=true;
-  await saveDB();
-  render();
-  renderBoxManager();
-}
-
-async function moveEntireBox(){
-  let fromBox=String(document.getElementById('boxQueryInput').value||'').trim();
-  let toBox=String(document.getElementById('boxTargetAllInput').value||'').trim();
-  if(!fromBox || !toBox){alert('Inserisci sia la scatola di origine sia quella di destinazione');return;}
-  if(fromBox===toBox){alert('La scatola di destinazione è uguale a quella attuale');return;}
-  let targets=D.filter(o=>String(o.sc||'').trim()===fromBox);
-  if(!targets.length){alert('Nessun oggetto nella scatola #'+fromBox);return;}
-  if(!confirm(`Spostare tutti i ${targets.length} oggetti dalla scatola #${fromBox} alla scatola #${toBox}?`))return;
-
-  targets.forEach(o=>{
-    o.sc=toBox;
-    o.po='';
-    o.dirtyBackup=true;
-  });
-  await saveDB();
-  document.getElementById('boxQueryInput').value=toBox;
-  document.getElementById('boxTargetAllInput').value='';
-  render();
-  renderBoxManager();
-  alert(`Spostati ${targets.length} oggetti dalla scatola #${fromBox} alla #${toBox}.`);
-}
-
-function saveDB(){
-  return new Promise((res)=>{
-    let tx=DB.transaction('beni','readwrite');
-    let store=tx.objectStore('beni');
-    store.clear();
-    D.forEach(o=>store.put(o));
-    tx.oncomplete=()=>{updQuota();res();};
-  });
-}
-
-function parseEuro(val){
-  if(val===null||val===undefined)return 0;
-  let s=String(val).replace(/[^\d,.-]/g,'').trim();
-  if(!s)return 0;
-  if(s.includes(',')&&s.includes('.')){
-    s=s.replace(/\./g,'').replace(',','.');
-  }else if(s.includes(',')){
-    s=s.replace(',','.');
-  }
-  let n=parseFloat(s);
-  return isNaN(n)?0:n;
-}
-
-function formatPosInput(el){
-  let digits=String(el.value||'').replace(/\D/g,'');
-  if(!digits){el.value='';return;}
-  digits=digits.replace(/^0+/,'')||'0';
-  while(digits.length<3)digits='0'+digits;
-  let intPart=digits.slice(0,-2);
-  let decPart=digits.slice(-2);
-  el.value=intPart+','+decPart;
-}
-
-function toggleFuncDrawer(){
-  let d=document.getElementById('funcDrawer');
-  let arrow=document.getElementById('funcArrow');
-  let isHidden=d.classList.toggle('hidden');
-  arrow.textContent=isHidden?'▼':'▲';
-}
+async function loadDB(){await openDB();return new Promise(res=>{let tx=DB.transaction('beni','readonly'),req=tx.objectStore('beni').getAll();req.onsuccess=()=>{D=Array.isArray(req.result)?req.result:[];D.forEach(o=>{if(!o.cat)o.cat='Altro';});updQuota();render();res();};});}
+function saveDB(){return new Promise(res=>{let tx=DB.transaction('beni','readwrite'),store=tx.objectStore('beni');store.clear();D.forEach(o=>store.put(o));tx.oncomplete=()=>{updQuota();res();};});}
 
 function updQuota(){
-  let totalBytes=D.reduce((acc,o)=>acc+JSON.stringify(o).length,0);
-  let mb=(totalBytes/1024/1024).toFixed(2);
-  let nonZip=D.filter(x=>!x.zip && x.st=='mag' && !x.personal).length;
-  let nonZipPers=D.filter(x=>!x.zipPers && x.personal).length;
-  let dirtyCnt=D.filter(x=>x.dirtyBackup).length;
   let tot=D.filter(x=>x.st=='ven').reduce((s,o)=>s+parseEuro(o.soldPrice),0);
-  let delItemsCount=D.filter(x=>getPendingDelPlats(x).length>0).length;
-
-  document.getElementById('quota').innerHTML=`${mb} MB - ${D.length} ogg - Tot vend: ${tot.toFixed(2)} € - ZIP nuovi: ${nonZip} (Pers: ${nonZipPers}) • Backup: ${dirtyCnt}`;
-  document.getElementById('totVen').innerHTML=tot>0?`Tot: ${tot.toFixed(2)} €`:'Tot: 0,00 €';
-  document.getElementById('cMag').textContent=D.filter(x=>x.st=='mag' && !x.zip && !x.personal).length;
-  document.getElementById('cAll').textContent=D.filter(x=>x.st=='mag' && !x.personal).length;
-  document.getElementById('cPers').textContent=D.filter(x=>x.st=='mag' && x.personal).length;
+  document.getElementById('quota').textContent=`${D.length} ogg • Tot venduto: ${tot.toFixed(2)} €`;
+  document.getElementById('cMag').textContent=D.filter(x=>x.st=='mag'&&!x.zip&&!x.personal).length;
+  document.getElementById('cAll').textContent=D.filter(x=>x.st=='mag'&&!x.personal).length;
+  document.getElementById('cPers').textContent=D.filter(x=>x.st=='mag'&&x.personal).length;
   document.getElementById('cShip').textContent=D.filter(x=>x.st=='ship').length;
-  document.getElementById('cDel').textContent=delItemsCount;
   document.getElementById('cVen').textContent=D.filter(x=>x.st=='ven').length;
-
-  let boxNums=D.map(x=>parseInt(x.sc,10)).filter(n=>!isNaN(n)&&n>0);
-  let uniqueBoxes=new Set(boxNums);
-  let maxBox=boxNums.length?Math.max(...boxNums):0;
-  document.getElementById('boxTotalBadge').textContent=maxBox>0?`${maxBox} (${uniqueBoxes.size} attive)`:'0';
+  let b=D.map(x=>parseInt(x.sc,10)).filter(n=>!isNaN(n)&&n>0);
+  document.getElementById('boxTotalBadge').textContent=b.length?Math.max(...b):'0';
 }
 
-function openChunkBackup(){
-  let total=D.length;
-  let totalBytes=D.reduce((acc,o)=>acc+JSON.stringify(o).length,0);
-  document.getElementById('bpInfo').textContent=`Totale: ${total} articoli (${(totalBytes/1024/1024).toFixed(2)} MB con foto). Scarica un blocco alla volta.`;
-  let chunksEl=document.getElementById('bpChunks');
-  if(!total){
-    chunksEl.innerHTML='<p style="color:#9aa3b2">Nessun articolo da esportare.</p>';
-    document.getElementById('bpActions').innerHTML='';
-    document.getElementById('backupPanel').classList.add('on');
-    return;
-  }
-  let html='';
-  let numChunks=Math.ceil(total/CHUNK_SIZE);
-  for(let i=0;i<numChunks;i++){
-    let start=i*CHUNK_SIZE;
-    let end=Math.min(start+CHUNK_SIZE,total);
-    let slice=D.slice(start,end);
-    let mb=(JSON.stringify(slice).length/1024/1024).toFixed(2);
-    html+=`<div class="chunkRow"><div><b>Blocco ${i+1}/${numChunks}</b><br><span style="font-size:12px;color:#9aa3b2">Articoli ${start+1}–${end} (${slice.length} ogg • ~${mb} MB)</span></div><button class="y" style="padding:10px 14px;font-size:13px" onclick="downloadChunk(${i})">Scarica JSON</button></div>`;
-  }
-  chunksEl.innerHTML=html;
-  document.getElementById('bpActions').innerHTML=`<button class="c" style="flex:1" onclick="downloadChunk(0)">Scarica Blocco 1</button>`;
-  document.getElementById('backupPanel').classList.add('on');
-}
-
-function triggerJsonDownload(payload, filename){
-  let json=JSON.stringify(payload);
-  let blob=new Blob([json],{type:'application/json'});
-  let url=URL.createObjectURL(blob);
-  let a=document.createElement('a');
-  a.href=url;
-  a.download=filename;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},700);
-}
-
-function downloadChunk(index){
-  let start=index*CHUNK_SIZE;
-  let end=Math.min(start+CHUNK_SIZE,D.length);
-  let slice=D.slice(start,end);
-  if(!slice.length)return;
-  let totalChunks=Math.ceil(D.length/CHUNK_SIZE);
-  let payload={
-    app:'L_APP_TINO',
-    chunkIndex:index+1,
-    totalChunks:totalChunks,
-    range:`${start+1}-${end}`,
-    count:slice.length,
-    exportedAt:new Date().toISOString(),
-    items:slice
-  };
-  triggerJsonDownload(payload, `BACKUP_TINO_BLOCCO_${index+1}_di_${totalChunks}_${start+1}-${end}.json`);
-}
-
-async function exportDirtyBackupChunks(){
-  let dirtyList=D.filter(x=>x.dirtyBackup);
-  if(!dirtyList.length)return 0;
-  let numChunks=Math.ceil(dirtyList.length/CHUNK_SIZE);
-  let stamp=new Date().toISOString().slice(0,10);
-  for(let i=0;i<numChunks;i++){
-    let start=i*CHUNK_SIZE;
-    let end=Math.min(start+CHUNK_SIZE,dirtyList.length);
-    let slice=dirtyList.slice(start,end);
-    let payload={
-      app:'L_APP_TINO',
-      mode:'NEW_OR_UPDATED_ONLY',
-      chunkIndex:i+1,
-      totalChunks:numChunks,
-      range:`${start+1}-${end}`,
-      count:slice.length,
-      exportedAt:new Date().toISOString(),
-      items:slice
-    };
-    triggerJsonDownload(payload, `BACKUP_NUOVI_TINO_${stamp}_BLOCCO_${i+1}_di_${numChunks}.json`);
-    await new Promise(r=>setTimeout(r,450));
-  }
-  dirtyList.forEach(x=>{x.dirtyBackup=false;});
-  await saveDB();
-  return dirtyList.length;
-}
-
-async function doRestoreFile(input){
-  let files=[...(input.files||[])];
-  if(!files.length)return;
-  let map=new Map(D.map(x=>[String(x.id),x]));
-  let totalImported=0;
-  let errors=[];
-  for(let file of files){
-    try{
-      let txt=await file.text();
-      let p=JSON.parse(txt);
-      let items=[];
-      if(Array.isArray(p)){items=p;}
-      else if(p && Array.isArray(p.items)){items=p.items;}
-      else if(p && Array.isArray(p.data)){items=p.data;}
-      else if(p && Array.isArray(p.beni)){items=p.beni;}
-      else{throw new Error('Formato JSON non riconosciuto');}
-      items.forEach(it=>{
-        if(it && it.id!==undefined){
-          let normalized={...it,dirtyBackup:false};
-          map.set(String(it.id),normalized);
-          totalImported++;
-        }
-      });
-    }catch(err){
-      errors.push(`${file.name}: ${err.message}`);
-    }
-  }
-  if(!totalImported){
-    alert('Nessun articolo importato.'+(errors.length?'\n'+errors.join('\n'):''));
-    input.value='';
-    return;
-  }
-  D=[...map.values()].sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
-  await saveDB();
-  await loadDB();
-  let msg=`Ripristino completato: caricati/aggiornati ${totalImported} articoli da ${files.length} file (totale in app: ${D.length}).`;
-  if(errors.length)msg+='\nAlcuni file hanno dato errore:\n'+errors.join('\n');
-  alert(msg);
-  document.getElementById('backupPanel').classList.remove('on');
-  input.value='';
-}
-
-function setTab(t){
-  TAB=t;
-  RENDER_LIMIT=25;
-  document.getElementById('tMag').className='tab '+(t=='mag'?'a':'i');
-  document.getElementById('tAll').className='tab '+(t=='all'?'a':'i');
-  document.getElementById('tPers').className='tab '+(t=='pers'?'a':'i');
-  document.getElementById('tShip').className='tab '+(t=='ship'?'a':'i');
-  document.getElementById('tDel').className='tab '+(t=='del'?'a':'i');
-  document.getElementById('tVen').className='tab '+(t=='ven'?'a':'i');
-  updQuota();
-  render();
-}
-
-function setDelPlatFilter(p){
-  DEL_PLAT_FILTER=p;
-  RENDER_LIMIT=25;
-  render();
-}
-
-function hideKeyboard(){if(document.activeElement)document.activeElement.blur();}
+function setTab(t){TAB=t;['mag','all','pers','ship','ven'].forEach(k=>document.getElementById('t'+k[0].toUpperCase()+k.slice(1)).className='tab '+(t==k?'a':'i'));render();}
 
 async function startCameraStream(){
   stopCameraStream();
-  let vid=document.getElementById('camVideo');
-  let fbMsg=document.getElementById('camFallbackMsg');
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    if(vid)vid.style.display='none';
-    if(fbMsg)fbMsg.style.display='block';
-    return;
-  }
-  try{
-    CAM_STREAM=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:{ideal:'environment'}},
-      audio:false
-    });
-    if(vid){
-      vid.srcObject=CAM_STREAM;
-      vid.style.display='block';
-      await vid.play().catch(()=>{});
-    }
-    if(fbMsg)fbMsg.style.display='none';
-  }catch(err){
-    if(vid)vid.style.display='none';
-    if(fbMsg)fbMsg.style.display='block';
-  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+  try{CAM_STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});let v=document.getElementById('camVideo');v.srcObject=CAM_STREAM;await v.play().catch(()=>{});}catch{}
+}
+function stopCameraStream(){if(CAM_STREAM){CAM_STREAM.getTracks().forEach(t=>t.stop());CAM_STREAM=null;}}
+function snapFromVideo(){if(WIZ.im.length>=MAX_PHOTOS)return;let v=document.getElementById('camVideo');if(!v.videoWidth){document.getElementById('phGalWiz').click();return;}let c=document.createElement('canvas');c.width=800;c.height=Math.round(800*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);WIZ.im.push(c.toDataURL('image/jpeg',0.6));wizRenderThumbs();}
+function wizAddPhotos(inp){[...inp.files].slice(0,MAX_PHOTOS-WIZ.im.length).forEach(f=>{let r=new FileReader();r.onload=e=>{let img=new Image();img.onload=()=>{let c=document.createElement('canvas'),m=800,w=img.width,h=img.height;if(w>m||h>m){if(w>h){h*=m/w;w=m}else{w*=m/h;h=m}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);WIZ.im.push(c.toDataURL('image/jpeg',0.6));wizRenderThumbs();};img.src=e.target.result;};r.readAsDataURL(f);});inp.value='';}
+function wizRenderThumbs(){document.getElementById('wizThumbs').innerHTML=WIZ.im.map((s,i)=>`<div class=th><img src="${s}"><b onclick="WIZ.im.splice(${i},1);wizRenderThumbs()">X</b></div>`).join('');}
+
+function openWizard(){WIZ={im:[],sc:'',poSfuso:'',cat:'Altro',nome:'',desc:'',prezzo:'',market:''};WIZ_STEP=1;['wizSc','wizPoSfuso','wizNome','wizDesc','wizPrezzo','wizMarket'].forEach(id=>document.getElementById(id).value='');document.getElementById('wizCat').value='Altro';document.getElementById('wizThumbs').innerHTML='';document.getElementById('wizardModal').classList.add('on');wizShowStep(1);startCameraStream();}
+function closeWizard(){stopCameraStream();document.getElementById('wizardModal').classList.remove('on');}
+function wizShowStep(s){WIZ_STEP=s;document.querySelectorAll('.wizStep').forEach((e,i)=>e.classList.toggle('on',i+1===s));document.getElementById('wizProgress').style.width=(s*33.3)+'%';document.getElementById('wizNextBtn').textContent=s===3?'SALVA':'AVANTI';if(s===1)startCameraStream();else stopCameraStream();}
+function wizBack(){if(WIZ_STEP===1)closeWizard();else wizShowStep(WIZ_STEP-1);}
+async function wizNext(){
+  if(WIZ_STEP===1){if(!WIZ.im.length){alert('Fai almeno 1 foto');return;}wizShowStep(2);return;}
+  if(WIZ_STEP===2){wizShowStep(3);return;}
+  const sc=document.getElementById('wizSc').value.trim()||'SFUSO';
+  D.unshift({id:Date.now(),n:document.getElementById('wizNome').value.trim()||'articolo',cat:document.getElementById('wizCat').value||'Altro',sc,po:document.getElementById('wizPoSfuso').value.trim(),de:document.getElementById('wizDesc').value.trim(),prc:parseEuro(document.getElementById('wizPrezzo').value).toFixed(2).replace('.',',')+' Euro',marketInfo:document.getElementById('wizMarket').value.trim(),im:[...WIZ.im],st:'mag',zip:false,personal:false,soldPrice:'',soldPlat:'',shipMethod:''});
+  await saveDB();closeWizard();render();
 }
 
-function stopCameraStream(){
-  if(CAM_STREAM){
-    CAM_STREAM.getTracks().forEach(t=>t.stop());
-    CAM_STREAM=null;
-  }
-  let vid=document.getElementById('camVideo');
-  if(vid)vid.srcObject=null;
-}
-
-function snapFromVideo(){
-  if(WIZ.im.length>=MAX_PHOTOS){
-    alert('Hai già raggiunto il limite di 6 foto.');
-    return;
-  }
-  let vid=document.getElementById('camVideo');
-  if(!CAM_STREAM || !vid || !vid.videoWidth || !vid.videoHeight){
-    document.getElementById('phGalWiz').click();
-    return;
-  }
-  let c=document.createElement('canvas');
-  let max=800,w=vid.videoWidth,h=vid.videoHeight;
-  if(w>max||h>max){if(w>h){h*=max/w;w=max}else{w*=max/h;h=max}}
-  c.width=w;c.height=h;
-  c.getContext('2d').drawImage(vid,0,0,w,h);
-  WIZ.im.push(c.toDataURL('image/jpeg',0.6));
-  wizRenderThumbs();
-}
-
-function openWizard(){
-  WIZ={im:[],sc:'',poSfuso:'',isSfuso:false,nome:'',desc:'',market:'',prezzo:''};
-  WIZ_STEP=1;
-  WIZ_HISTORY=[];
-  ['wizSc','wizPoSfuso','wizAIInput','wizNome','wizDesc','wizMarket','wizPrezzo'].forEach(id=>{let el=document.getElementById(id);if(el)el.value='';});
-  document.querySelectorAll('.priceBtn').forEach(b=>b.classList.remove('sel'));
-  document.getElementById('wizThumbs').innerHTML='';
-  document.getElementById('wizardModal').classList.add('on');
-  wizShowStep(1);
-  startCameraStream();
-}
-
-function closeWizard(){
-  stopCameraStream();
-  hideKeyboard();
-  document.getElementById('wizardModal').classList.remove('on');
-}
-
-function wizShowStep(s){
-  document.querySelectorAll('.wizStep').forEach(e=>e.classList.remove('on'));
-  document.getElementById('wiz'+s).classList.add('on');
-  WIZ_STEP=s;
-  let pct={1:20,2:40,'2b':45,4:60,5:80,6:100}[s]||20;
-  document.getElementById('wizProgress').style.width=pct+'%';
-  let stepLabel={1:'1/5',2:'2/5','2b':'2/5',4:'3/5',5:'4/5',6:'5/5'}[s]||'';
-  document.getElementById('wizCount').textContent='Step '+stepLabel;
-  document.getElementById('wizTitle').textContent={1:'Foto',2:'Scatola','2b':'Sfuso',4:'Incolla Chat',5:'Descrizione',6:'Prezzo & Mercato'}[s]||'Nuovo';
-  document.getElementById('wizNextBtn').textContent=s==6?'SALVA':'AVANTI';
-  document.getElementById('wizNoFoto').style.display=WIZ.im.length==0?'block':'none';
-  if(s===1){
-    startCameraStream();
-  }else{
-    stopCameraStream();
-  }
-  if(s===2)setTimeout(()=>{let el=document.getElementById('wizSc');if(el)el.focus();},150);
-  if(s===6)setTimeout(()=>{let el=document.getElementById('wizPrezzo');if(el)el.focus();},150);
-}
-
-function exitCameraAndNext(){
-  if(!WIZ.im.length){
-    alert('Fai almeno 1 foto');
-    return;
-  }
-  stopCameraStream();
-  WIZ_HISTORY.push(1);
-  wizShowStep(2);
-}
-
-function wizAddPhotos(inp){
-  let files=[...inp.files].slice(0,MAX_PHOTOS-WIZ.im.length);
-  if(!files.length){inp.value='';return;}
-  files.forEach(f=>{
-    let r=new FileReader();
-    r.onload=e=>{
-      let img=new Image();
-      img.onload=()=>{
-        let c=document.createElement('canvas');
-        let max=800,w=img.width,h=img.height;
-        if(w>max||h>max){if(w>h){h*=max/w;w=max}else{w*=max/h;h=max}}
-        c.width=w;c.height=h;
-        c.getContext('2d').drawImage(img,0,0,w,h);
-        WIZ.im.push(c.toDataURL('image/jpeg',0.6));
-        wizRenderThumbs();
-      };
-      img.src=e.target.result;
-    };
-    r.readAsDataURL(f);
-  });
-  inp.value='';
-}
-
-function wizRenderThumbs(){
-  document.getElementById('wizThumbs').innerHTML=WIZ.im.map((s,i)=>`<div class=th><img src="${s}"><b onclick="WIZ.im.splice(${i},1);wizRenderThumbs()">X</b></div>`).join('');
-  document.getElementById('wizNoFoto').style.display=WIZ.im.length==0?'block':'none';
-}
-
-function wizSetSfuso(){
-  hideKeyboard();
-  WIZ.isSfuso=true;
-  WIZ_HISTORY.push(WIZ_STEP);
-  wizShowStep('2b');
-}
-
-function wizSetPrice(p){
-  hideKeyboard();
-  let formatted=p+',00';
-  WIZ.prezzo=formatted;
-  document.getElementById('wizPrezzo').value=formatted;
-  document.querySelectorAll('.priceBtn').forEach(b=>b.classList.toggle('sel',b.textContent.startsWith(p+',')));
-  setTimeout(()=>wizNext(),250);
-}
-
-function wizBack(){
-  hideKeyboard();
-  if(WIZ_HISTORY.length==0){
-    if(WIZ_STEP==1){closeWizard();return;}
-    wizShowStep({2:1,'2b':2,4:2,5:4,6:5}[WIZ_STEP]||1);
-    return;
-  }
-  wizShowStep(WIZ_HISTORY.pop());
-}
-
-function cleanFbPromo(text){
-  let lines=String(text||'').split('\n');
-  let filtered=lines.filter(l=>{
-    let u=l.toUpperCase();
-    return !u.includes('VISITA LA PAGINA FACEBOOK') && !u.includes('DI TUTTO UN PO');
-  });
-  return filtered.join('\n').replace(/^\n+|\n+$/g,'').trim();
-}
-
-function parseAIInput(){
-  let txt=document.getElementById('wizAIInput').value.trim();
-  if(!txt)return;
-  let marketPart="";
-  let mainPart=txt;
-  let marketIndex=txt.toUpperCase().indexOf("ANALISI DI MERCATO");
-  if(marketIndex!==-1){
-    marketPart=txt.substring(marketIndex).trim();
-    mainPart=txt.substring(0,marketIndex).trim();
-  }
-  let lines=mainPart.split('\n').map(l=>l.trim()).filter(Boolean);
-  if(lines.length>0){
-    let title=lines[0].toLowerCase();
-    document.getElementById('wizNome').value=title;
-    let rest=cleanFbPromo(lines.slice(1).join('\n'));
-    document.getElementById('wizDesc').value=FB_PROMO_TEXT+(rest?'\n\n'+rest:'');
-  }
-  if(marketPart){
-    document.getElementById('wizMarket').value=marketPart;
-  }
-}
-
-function wizNext(){
-  hideKeyboard();
-  if(WIZ_STEP==1){
-    exitCameraAndNext();
-    return;
-  }
-  if(WIZ_STEP==2){
-    let sc=document.getElementById('wizSc').value.trim();
-    if(!sc&&!WIZ.isSfuso){alert('Inserisci numero scatola o scegli SFUSO');return;}
-    WIZ.sc=sc;
-    WIZ_HISTORY.push(2);
-    wizShowStep(WIZ.isSfuso?'2b':4);
-    return;
-  }
-  if(WIZ_STEP=='2b'){
-    let ps=document.getElementById('wizPoSfuso').value.trim();
-    if(!ps){alert('Dove si trova sfuso?');return;}
-    WIZ.poSfuso=ps;
-    WIZ_HISTORY.push('2b');
-    wizShowStep(4);
-    return;
-  }
-  if(WIZ_STEP==4){
-    let n=document.getElementById('wizNome').value.trim();
-    if(!n){alert('Inserisci titolo');return;}
-    WIZ.nome=n;
-    WIZ.desc=document.getElementById('wizDesc').value.trim();
-    WIZ_HISTORY.push(4);
-    wizShowStep(5);
-    return;
-  }
-  if(WIZ_STEP==5){
-    WIZ.desc=document.getElementById('wizDesc').value.trim();
-    WIZ_HISTORY.push(5);
-    wizShowStep(6);
-    return;
-  }
-  if(WIZ_STEP==6){
-    let pr=document.getElementById('wizPrezzo').value.trim();
-    if(!pr||parseEuro(pr)<=0){alert('Inserisci il prezzo');return;}
-    WIZ.prezzo=pr;
-    WIZ.market=document.getElementById('wizMarket').value.trim();
-    wizSave();
-  }
-}
-
-async function wizSave(){
-  hideKeyboard();
-  let isSfuso=WIZ.isSfuso||WIZ.sc=='';
-  let cleanBody=cleanFbPromo(WIZ.desc);
-  let finalDesc=FB_PROMO_TEXT+(cleanBody?'\n\n'+cleanBody:'');
-  let numVal=parseEuro(WIZ.prezzo);
-  let formattedPrc=numVal.toFixed(2).replace('.',',')+' Euro';
-  let o={
-    id:Date.now(),
-    n:WIZ.nome,
-    sc:isSfuso?'SFUSO':WIZ.sc,
-    po:isSfuso?WIZ.poSfuso:'',
-    de:finalDesc,
-    marketInfo:WIZ.market,
-    prc:formattedPrc,
-    no:'',
-    im:[...WIZ.im],
-    st:'mag',
-    zip:false,
-    zipPers:false,
-    personal:false,
-    soldPrice:'',
-    soldPlat:'',
-    shipMethod:'',
-    shipOther:'',
-    soldAt:'',
-    shippedAt:'',
-    labelPrinted:false,
-    delDone:{},
-    fbDone:false,
-    dirtyBackup:true
-  };
-  D.unshift(o);
-  await saveDB();
-  closeWizard();
-  render();
-}
-
-function onTipoChange(){
-  let sf=document.getElementById('tipo').value=='SFUSO';
-  document.getElementById('boxScatola').className=sf?'hidden':'';
-  document.getElementById('boxPosSfuso').className=sf?'':'hidden';
-}
-
-function openModal(id=null){
-  if(id==null){openWizard();return;}
-  EDIT_ID=id;
-  curIm=[];
-  document.getElementById('th').innerHTML='';
-  let o=D.find(x=>x.id==id);
-  document.getElementById('n').value=o.n;
-  document.getElementById('de').value=o.de||'';
-  document.getElementById('marketInfo').value=o.marketInfo||'';
-  document.getElementById('prc').value=o.prc||'';
-  document.getElementById('no').value=o.no||'';
-  curIm=[...(o.im||[])];
-  renderThumbs();
-  if(o.sc=='SFUSO'){
-    document.getElementById('tipo').value='SFUSO';
-    onTipoChange();
-    document.getElementById('poSfuso').value=o.po||'';
-  }else{
-    document.getElementById('tipo').value='SCATOLA';
-    onTipoChange();
-    document.getElementById('sc').value=o.sc||'';
-  }
-  document.getElementById('m').classList.add('o');
-}
-
-function closeModal(){document.getElementById('m').classList.remove('o');EDIT_ID=null;curIm=[];}
-
-function addPhotos(inp){
-  let files=[...inp.files].slice(0,MAX_PHOTOS-curIm.length);
-  files.forEach(f=>{
-    let r=new FileReader();
-    r.onload=e=>{
-      let img=new Image();
-      img.onload=()=>{
-        let c=document.createElement('canvas');
-        let max=800,w=img.width,h=img.height;
-        if(w>max||h>max){if(w>h){h*=max/w;w=max}else{w*=max/h;h=max}}
-        c.width=w;c.height=h;
-        c.getContext('2d').drawImage(img,0,0,w,h);
-        curIm.push(c.toDataURL('image/jpeg',0.6));
-        renderThumbs();
-      };
-      img.src=e.target.result;
-    };
-    r.readAsDataURL(f);
-  });
-  inp.value='';
-}
-
-function renderThumbs(){
-  document.getElementById('th').innerHTML=curIm.map((s,i)=>`<div class=th><img src="${s}"><b onclick="curIm.splice(${i},1);renderThumbs()">X</b></div>`).join('');
-}
-
-async function saveItem(){
-  let isSfuso=document.getElementById('tipo').value=='SFUSO';
-  let nome=document.getElementById('n').value.trim();
-  if(!nome){alert('Nome?');return;}
-  let scV=isSfuso?'SFUSO':document.getElementById('sc').value.trim();
-  let poV=isSfuso?document.getElementById('poSfuso').value.trim():'';
-  if(!scV){alert('Inserisci numero scatola');return;}
-  if(isSfuso&&!poV){alert('Specifica dove si trova sfuso');return;}
-  let idx=D.findIndex(x=>x.id==EDIT_ID);
-  if(idx!==-1){
-    let rawDesc=document.getElementById('de').value.trim();
-    let cleanBody=cleanFbPromo(rawDesc);
-    let finalDesc=rawDesc?(FB_PROMO_TEXT+(cleanBody?'\n\n'+cleanBody:'')):'';
-    D[idx]={
-      ...D[idx],
-      n:nome,
-      sc:scV,
-      po:isSfuso?poV:(D[idx].po||''),
-      de:finalDesc,
-      marketInfo:document.getElementById('marketInfo').value.trim(),
-      prc:document.getElementById('prc').value.trim(),
-      no:document.getElementById('no').value.trim(),
-      im:[...curIm],
-      dirtyBackup:true
-    };
-  }
-  await saveDB();
-  closeModal();
-  render();
-}
-
-function openSellModal(id){
-  SELL_ID=id;SELL_PLAT='';SELL_SHIP='';
-  let o=D.find(x=>x.id==id);
-  document.getElementById('sellItemName').textContent=o?o.n:'';
-  let amtEl=document.getElementById('sellAmount');
-  amtEl.value='';
-  document.getElementById('shipOther').value='';
-  document.getElementById('shipOther').style.display='none';
-  document.querySelectorAll('.platBtn,.shipBtn').forEach(b=>b.classList.remove('sel'));
-  document.getElementById('sellModal').classList.add('on');
-  setTimeout(()=>amtEl.focus(),150);
-}
-
-function closeSellModal(){document.getElementById('sellModal').classList.remove('on');SELL_ID=null;}
-function selPlat(btn){SELL_PLAT=btn.dataset.plat;document.querySelectorAll('.platBtn').forEach(b=>b.classList.toggle('sel',b===btn));}
-function selShip(btn){SELL_SHIP=btn.dataset.ship;document.querySelectorAll('.shipBtn').forEach(b=>b.classList.toggle('sel',b===btn));document.getElementById('shipOther').style.display=SELL_SHIP=='Altro'?'block':'none';}
-
-async function confirmSell(){
-  let amtRaw=document.getElementById('sellAmount').value.trim();
-  let amtNum=parseEuro(amtRaw);
-  if(amtNum<=0){alert('1. Inserisci un importo valido');return;}
-  if(!SELL_PLAT){alert('2. Seleziona dove hai venduto (es. Vinted, Subito...)');return;}
-  if(!SELL_SHIP){alert('3. Seleziona con cosa spedisci (es. Punto Poste, InPost, Ritiro a mano...)');return;}
-  if(SELL_SHIP==='Altro' && !document.getElementById('shipOther').value.trim()){
-    alert('Specifica il corriere o la modalità di consegna');
-    return;
-  }
-  let idx=D.findIndex(x=>x.id==SELL_ID);
-  if(idx!==-1){
-    D[idx].st='ship';
-    D[idx].soldPrice=amtNum.toFixed(2).replace('.',',');
-    D[idx].soldPlat=SELL_PLAT;
-    D[idx].shipMethod=SELL_SHIP;
-    D[idx].shipOther=document.getElementById('shipOther').value.trim();
-    D[idx].soldAt=new Date().toISOString();
-    D[idx].labelPrinted=false;
-    D[idx].delDone={};
-    D[idx].dirtyBackup=true;
-  }
-  await saveDB();
-  closeSellModal();
-  render();
-}
-
-async function returnItemToWarehouse(id){
-  let o=D.find(x=>x.id==id);
-  if(!o)return;
-  if(!confirm(`Rimetti "${o.n||''}" in magazzino da 0 (reso)? Verrà tolto dal totale venduto.`))return;
-  o.st='mag';
-  o.soldPrice='';
-  o.soldPlat='';
-  o.shipMethod='';
-  o.shipOther='';
-  o.soldAt='';
-  o.shippedAt='';
-  o.labelPrinted=false;
-  o.delDone={};
-  o.zip=false;
-  o.dirtyBackup=true;
-  await saveDB();
-  render();
-}
-
-function openShipModal(id){
-  SHIP_VIEW_ID=id;
-  let o=D.find(x=>x.id==id);
-  if(!o)return;
-  let pending=getPendingDelPlats(o);
-  document.getElementById('shipItemName').textContent=o.n;
-  document.getElementById('shipItemDetails').textContent=`Piattaforma: ${o.soldPlat||'Altro'} • Scatola: ${o.sc}${o.po?' ('+o.po+')':''} • Importo: ${o.soldPrice} €`;
-  document.getElementById('shipItemPics').innerHTML=(o.im||[]).map(s=>`<div class=th><img src="${s}"></div>`).join('');
-  let how=o.shipMethod=='Altro'?(o.shipOther||'Altro'):o.shipMethod;
-  let lblStatus=o.labelPrinted?'Etichetta stampata':'Etichetta da stampare';
-  let delStatus=pending.length?`Da cancellare su: ${pending.join(', ')}`:'Cancellato da tutte le piattaforme';
-  document.getElementById('shipItemHow').textContent=`Spedizione: ${how} • ${lblStatus} • ${delStatus}`;
-  document.getElementById('shipModal').classList.add('on');
-}
-function closeShipModal(){document.getElementById('shipModal').classList.remove('on');SHIP_VIEW_ID=null;}
-async function markShipped(){
-  let idx=D.findIndex(x=>x.id==SHIP_VIEW_ID);
-  if(idx!==-1){
-    D[idx].st='ven';
-    D[idx].shippedAt=new Date().toISOString();
-    D[idx].dirtyBackup=true;
-  }
-  await saveDB();closeShipModal();render();
-}
-async function cancelShipToMag(){
-  let idx=D.findIndex(x=>x.id==SHIP_VIEW_ID);
-  if(idx!==-1){
-    D[idx].st='mag';
-    D[idx].soldPrice='';
-    D[idx].soldPlat='';
-    D[idx].shipMethod='';
-    D[idx].shipOther='';
-    D[idx].soldAt='';
-    D[idx].shippedAt='';
-    D[idx].labelPrinted=false;
-    D[idx].delDone={};
-    D[idx].dirtyBackup=true;
-  }
-  await saveDB();closeShipModal();render();
-}
-
-async function togglePers(id){
-  let o=D.find(x=>x.id==id);
-  if(o){
-    o.personal=!o.personal;
-    if(o.personal)o.zipPers=false;
-    o.dirtyBackup=true;
-    await saveDB();
-    render();
-  }
-}
-async function toggleFb(id){let o=D.find(x=>x.id==id);if(o){o.fbDone=!o.fbDone;o.dirtyBackup=true;await saveDB();render();}}
-async function toggleLabelPrinted(id){let o=D.find(x=>x.id==id);if(o){o.labelPrinted=!o.labelPrinted;o.dirtyBackup=true;await saveDB();render();}}
-
-async function deleteSoldPhotos(id){
-  let o=D.find(x=>x.id==id);
-  if(!o)return;
-  if(!confirm(`Eliminare le foto di "${o.n||''}" mantenendo il testo per alleggerire l'app?`))return;
-  o.im=[];
-  o.dirtyBackup=true;
-  await saveDB();
-  render();
-}
-
-async function toggleDelPlat(id, plat){
-  let o=D.find(x=>x.id==id);
-  if(!o)return;
-  if(!o.delDone || typeof o.delDone!=='object')o.delDone={};
-  o.delDone[plat]=!o.delDone[plat];
-  o.dirtyBackup=true;
-
-  let pending=getPendingDelPlats(o);
-  if(pending.length===0 && o.st==='ship' && o.shippedAt){
-    o.st='ven';
-  }
-  await saveDB();
-  render();
-}
-
-function dataUrlToFile(dataUrl, filename){
-  let parts=String(dataUrl||'').split(',');
-  if(parts.length<2)return null;
-  let mimeMatch=parts[0].match(/:(.*?);/);
-  let mime=mimeMatch?mimeMatch[1]:'image/jpeg';
-  let bstr=atob(parts[1]);
-  let n=bstr.length;
-  let u8arr=new Uint8Array(n);
-  for(let i=0;i<n;i++)u8arr[i]=bstr.charCodeAt(i);
-  return new File([u8arr], filename, {type:mime});
-}
-
-function shareToFbFeed(id){
-  let o=D.find(x=>x.id==id);
-  if(!o)return;
-
-  o.fbDone=true;
-  o.dirtyBackup=true;
-  render();
-  saveDB();
-
-  let cleanBody=cleanFbPromo(o.de||'');
-  let priceLine=o.prc?`Prezzo: ${o.prc}`:'';
-  let postText=[o.n, priceLine, cleanBody, FB_PROMO_TEXT].filter(Boolean).join('\n\n').trim();
-
-  let files=[];
-  if(Array.isArray(o.im) && o.im.length){
-    for(let i=0;i<o.im.length;i++){
-      let f=dataUrlToFile(o.im[i], `foto_${i+1}.jpg`);
-      if(f)files.push(f);
-    }
-  }
-
-  if(navigator.share){
-    let sharePayload={title:o.n||'Annuncio', text:postText};
-    if(files.length && navigator.canShare && navigator.canShare({files})){
-      sharePayload.files=files;
-    }
-    navigator.share(sharePayload).catch(err=>{
-      if(err && err.name==='AbortError')return;
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(postText).catch(()=>{});
-      }
-      alert('Il browser non ha aperto il menu di condivisione nativo (verifica che la pagina sia aperta via HTTPS e non bloccata). Il testo è stato copiato negli appunti.');
-    });
-    return;
-  }
-
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(postText).catch(()=>{});
-  }
-  alert('Condivisione nativa non supportata in questo browser: il testo è stato copiato negli appunti.');
-}
-
-async function delItem(id){if(!confirm('Eliminare questo articolo?'))return;D=D.filter(x=>x.id!=id);await saveDB();render();}
-
-async function exportAllZIPSmart(){
-  if(typeof JSZip==='undefined'){alert('Libreria ZIP non caricata');return;}
-  let list=D.filter(x=>!x.zip && x.st=='mag' && !x.personal);
-  let persList=D.filter(x=>!x.zipPers && x.personal);
-  let zipCreated=false;
-  let persZipCreated=false;
-  let stamp=new Date().toISOString().slice(0,10);
-
-  if(list.length){
-    let zip=new JSZip();
-    list.forEach(o=>{
-      let cleanBody=cleanFbPromo(o.de||'');
-      let cleanDesc=FB_PROMO_TEXT+(cleanBody?'\n\n'+cleanBody:'');
-      let folder=zip.folder(`${o.id}_${(o.n||'articolo').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,30)}`);
-      folder.file('info.txt',`Nome: ${o.n}\nScatola: ${o.sc}\nPrezzo: ${o.prc}\nDescrizione:\n${cleanDesc}`);
-      (o.im||[]).forEach((b64,i)=>{
-        let base64=b64.split(',')[1];
-        if(base64)folder.file(`foto_${i+1}.jpg`,base64,{base64:true});
-      });
-      o.zip=true;
-    });
-    let blob=await zip.generateAsync({type:'blob'});
-    let url=URL.createObjectURL(blob);
-    let a=document.createElement('a');a.href=url;a.download=`ZIP_NUOVI_${stamp}.zip`;
-    document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},600);
-    await saveDB();
-    zipCreated=true;
-    await new Promise(r=>setTimeout(r,600));
-  }
-
-  if(persList.length){
-    let pZip=new JSZip();
-    persList.forEach(o=>{
-      let folder=pZip.folder(`${o.id}_${(o.n||'pers').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,30)}`);
-      folder.file('info.txt',`Nome: ${o.n}\nScatola: ${o.sc}\nPrezzo: ${o.prc}`);
-      (o.im||[]).forEach((b64,i)=>{let base64=b64.split(',')[1];if(base64)folder.file(`foto_${i+1}.jpg`,base64,{base64:true});});
-      o.zipPers=true;
-    });
-    let pBlob=await pZip.generateAsync({type:'blob'});
-    let pUrl=URL.createObjectURL(pBlob);
-    let pa=document.createElement('a');pa.href=pUrl;pa.download=`ZIP_PERSONALE_NUOVI_${stamp}.zip`;
-    document.body.appendChild(pa);pa.click();setTimeout(()=>{document.body.removeChild(pa);URL.revokeObjectURL(pUrl);},600);
-    await saveDB();
-    persZipCreated=true;
-    await new Promise(r=>setTimeout(r,600));
-  }
-
-  let backedCount=await exportDirtyBackupChunks();
-  render();
-
-  if(!zipCreated && !persZipCreated && !backedCount){
-    alert('Nessun articolo nuovo (né personale) da mettere in ZIP o in backup JSON.');
-  }else{
-    alert(`Completato: ${zipCreated?`ZIP oggetti (${list.length}). `:''}${persZipCreated?`ZIP personali nuovi (${persList.length}). `:''}${backedCount?`Backup JSON a blocchi per ${backedCount} articoli nuovi/modificati.`:'Nessun blocco JSON nuovo.'}`);
-  }
-}
-
-async function exportPersZIP(){
-  if(typeof JSZip==='undefined'){alert('Libreria ZIP non caricata');return;}
-  let list=D.filter(x=>x.personal && !x.zipPers);
-  if(!list.length){alert('Nessun articolo personale nuovo da esportare in ZIP.');return;}
-  let zip=new JSZip();
-  list.forEach(o=>{
-    let folder=zip.folder(`${o.id}_${(o.n||'pers').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,30)}`);
-    (o.im||[]).forEach((b64,i)=>{let base64=b64.split(',')[1];if(base64)folder.file(`foto_${i+1}.jpg`,base64,{base64:true});});
-    o.zipPers=true;
-  });
-  let blob=await zip.generateAsync({type:'blob'});
-  let url=URL.createObjectURL(blob);
-  let a=document.createElement('a');a.href=url;a.download=`ZIP_PERSONALE_NUOVI_${new Date().toISOString().slice(0,10)}.zip`;
-  document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},600);
-  await saveDB();
-  render();
-}
-
-function exportExcel(){
-  if(typeof XLSX==='undefined'){alert('Libreria Excel non caricata');return;}
-  let rows=D.map(o=>{
-    let pending=getPendingDelPlats(o);
-    return {
-      ID:o.id,
-      Stato:o.st,
-      Nome:o.n,
-      Scatola:o.sc,
-      Prezzo:o.prc,
-      VendutoA:o.soldPrice,
-      Piattaforma:o.soldPlat,
-      Spedizione:o.shipMethod,
-      EtichettaStampata:o.labelPrinted?'SI':'NO',
-      DaCancellareSu:pending.length?pending.join(', '):'NESSUNA',
-      Personale:o.personal?'SI':'NO',
-      ZIP:o.zip?'SI':'NO',
-      ZIP_Pers:o.zipPers?'SI':'NO',
-      Facebook:o.fbDone?'SI':'NO'
-    };
-  });
-  let ws=XLSX.utils.json_to_sheet(rows);
-  let wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,'Inventario');
-  XLSX.writeFile(wb,`INVENTARIO_TINO_${new Date().toISOString().slice(0,10)}.xlsx`);
-}
-
-function exportSoldSummaryExcel(){
-  if(typeof XLSX==='undefined'){alert('Libreria Excel non caricata');return;}
-  let venItems=D.filter(x=>x.st==='ven');
-  let monthTotals={};
-  let yearTotals={};
-
-  let detailRows=venItems.map(o=>{
-    let dt=getSaleDateObj(o);
-    let y=dt.getFullYear();
-    let m=String(dt.getMonth()+1).padStart(2,'0');
-    let ym=`${y}-${m}`;
-    let amt=parseEuro(o.soldPrice);
-    monthTotals[ym]=(monthTotals[ym]||0)+amt;
-    yearTotals[String(y)]=(yearTotals[String(y)]||0)+amt;
-
-    return {
-      Articolo:o.n||'',
-      PrezzoVenditaEuro:Number(amt.toFixed(2)),
-      DataVendita:dt.toLocaleDateString('it-IT'),
-      PiattaformaVendita:o.soldPlat||'Altro',
-      Mese:ym,
-      Anno:y
-    };
-  });
-
-  let monthRows=Object.keys(monthTotals).sort().map(ym=>({
-    Mese:ym,
-    TotaleVendutoEuro:Number(monthTotals[ym].toFixed(2))
-  }));
-
-  let yearRows=Object.keys(yearTotals).sort().map(yr=>({
-    Anno:Number(yr),
-    TotaleVendutoEuro:Number(yearTotals[yr].toFixed(2))
-  }));
-
-  let wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailRows.length?detailRows:[{Articolo:'',PrezzoVenditaEuro:0,DataVendita:'',PiattaformaVendita:'',Mese:'',Anno:''}]), 'Venduti');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(monthRows.length?monthRows:[{Mese:'',TotaleVendutoEuro:0}]), 'Totali_Mesi');
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(yearRows.length?yearRows:[{Anno:'',TotaleVendutoEuro:0}]), 'Totali_Anni');
-  XLSX.writeFile(wb, `VENDUTI_MESI_ANNI_TINO_${new Date().toISOString().slice(0,10)}.xlsx`);
-}
-
-async function doCompress(){
-  if(!confirm('Ricompattare le immagini salvate per risparmiare spazio?'))return;
-  for(let o of D){
-    if(!Array.isArray(o.im))continue;
-    let nextIm=[];
-    for(let b64 of o.im){
-      await new Promise(res=>{
-        let img=new Image();
-        img.onload=()=>{
-          let c=document.createElement('canvas');let max=700,w=img.width,h=img.height;
-          if(w>max||h>max){if(w>h){h*=max/w;w=max}else{w*=max/h;h=max}}
-          c.width=w;c.height=h;
-          c.getContext('2d').drawImage(img,0,0,w,h);
-          nextIm.push(c.toDataURL('image/jpeg',0.55));res();
-        };
-        img.onerror=()=>{nextIm.push(b64);res();};
-        img.src=b64;
-      });
-    }
-    o.im=nextIm;
-    o.dirtyBackup=true;
-  }
-  await saveDB();render();alert('Spazio ottimizzato!');
-}
-
-async function resetZipFlag(){
-  if(!confirm('Segnare tutti gli articoli (inclusi personali) come NON scaricati in ZIP?'))return;
-  D.forEach(x=>{x.zip=false;x.zipPers=false;});
-  await saveDB();render();
-}
-
-function openStats(){
-  document.getElementById('statsModal').classList.add('on');
-
-  let magItems=D.filter(x=>x.st=='mag' && !x.personal);
-  let persItems=D.filter(x=>x.st=='mag' && x.personal);
-  let shipItems=D.filter(x=>x.st=='ship');
-  let venItems=D.filter(x=>x.st=='ven');
-
-  let valMag=magItems.reduce((s,o)=>s+parseEuro(o.prc),0);
-  let valPers=persItems.reduce((s,o)=>s+parseEuro(o.prc),0);
-  let totVen=venItems.reduce((s,o)=>s+parseEuro(o.soldPrice),0);
-  let totShip=shipItems.reduce((s,o)=>s+parseEuro(o.soldPrice),0);
-
-  document.getElementById('statsSummary').innerHTML=`
-    <div class="statGrid">
-      <div class="statBox"><span>Beni in Magazzino</span><b>${magItems.length} pz</b></div>
-      <div class="statBox"><span>Valore Magazzino</span><b>${valMag.toFixed(2)} €</b></div>
-      <div class="statBox"><span>Beni Personali</span><b>${persItems.length} pz (${valPers.toFixed(2)} €)</b></div>
-      <div class="statBox"><span>Beni Venduti (Spediti)</span><b>${venItems.length} pz</b></div>
-      <div class="statBox"><span>Incasso Totale Venduti</span><b style="color:#22c55e">${totVen.toFixed(2)} €</b></div>
-      <div class="statBox"><span>In Attesa Spedizione</span><b>${shipItems.length} pz (${totShip.toFixed(2)} €)</b></div>
-    </div>
-  `;
-
-  let yearTotals={};
-  let monthMap={};
-  let totFromStart=0;
-
-  venItems.forEach(o=>{
-    let dt=getSaleDateObj(o);
-    let y=dt.getFullYear();
-    let m=dt.getMonth()+1;
-    let ym=`${y}-${String(m).padStart(2,'0')}`;
-    let amt=parseEuro(o.soldPrice);
-
-    if(y>2026 || (y===2026 && m>=10)){
-      totFromStart+=amt;
-      yearTotals[y]=(yearTotals[y]||0)+amt;
-      monthMap[ym]=(monthMap[ym]||0)+amt;
-    }else{
-      let key=ym||'Pre-Ott2026';
-      monthMap[key]=(monthMap[key]||0)+amt;
-    }
-  });
-
-  if(!yearTotals[2026])yearTotals[2026]=0;
-  let yearsSorted=Object.keys(yearTotals).map(Number).sort((a,b)=>a-b);
-  let annualHtml=`<h3 style="margin-top:0;color:#facc15">Rendimento Annuale (da Ottobre 2026)</h3>
-    <p style="font-size:12px;color:#9aa3b2;margin-top:0">Totale cumulato dall'inizio (Ott 2026): <b style="color:#22c55e">${totFromStart.toFixed(2)} €</b></p>`;
-
-  yearsSorted.forEach(yr=>{
-    let totYr=yearTotals[yr]||0;
-    let monthsDivisor=(yr===2026)?3:12;
-    let labelPeriod=(yr===2026)?'su 3 mesi (Ott–Dic 2026)':'su 12 mesi (Gen–Dic)';
-    let avgMonthly=totYr/monthsDivisor;
-    annualHtml+=`
-      <div class="chunkRow">
-        <div>
-          <b>Anno ${yr}</b> <span style="font-size:11px;color:#9aa3b2">(${labelPeriod})</span><br>
-          <span style="font-size:12px;color:#cbd5e1">Media mensile: <b>${avgMonthly.toFixed(2)} €/mese</b></span>
-        </div>
-        <b style="font-size:16px;color:#22c55e">${totYr.toFixed(2)} €</b>
-      </div>
-    `;
-  });
-  document.getElementById('statsAnnualBox').innerHTML=annualHtml;
-
-  let platMap={};
-  venItems.forEach(o=>{
-    let p=o.soldPlat||'Altro';
-    if(!platMap[p])platMap[p]={count:0,eur:0};
-    platMap[p].count++;
-    platMap[p].eur+=parseEuro(o.soldPrice);
-  });
-  let platLabels=Object.keys(platMap);
-  if(chartPlatObj)chartPlatObj.destroy();
-  chartPlatObj=new Chart(document.getElementById('chartPlat'),{
-    type:'bar',
-    data:{
-      labels:platLabels.map(p=>`${p} (${platMap[p].count} pz - ${platMap[p].eur.toFixed(0)}€)`),
-      datasets:[{label:'Incasso (€)',data:platLabels.map(p=>platMap[p].eur),backgroundColor:'#3b82f6'}]
-    }
-  });
-
-  let sortedMonths=Object.keys(monthMap).sort();
-  if(chartMonthObj)chartMonthObj.destroy();
-  chartMonthObj=new Chart(document.getElementById('chartMonth'),{
-    type:'bar',
-    data:{
-      labels:sortedMonths,
-      datasets:[{label:'Venduto (€)',data:sortedMonths.map(k=>monthMap[k]),backgroundColor:'#22c55e'}]
-    }
-  });
-
-  document.getElementById('statsDetails').innerHTML=`<h3 style="margin:12px 10px 4px">Elenco Beni Venduti (${venItems.length})</h3>`+
-    (venItems.length?venItems.map(o=>{
-      let dStr=getSaleDateObj(o).toLocaleDateString('it-IT');
-      return `<div class="card"><b>${o.n}</b><br><span style="font-size:12px;color:#9aa3b2">Prezzo: <b style="color:#22c55e">${o.soldPrice} €</b> • Piattaforma: <b>${o.soldPlat||'Altro'}</b> • Data: ${dStr}</span></div>`;
-    }).join(''):'<div class="card" style="color:#9aa3b2">Nessun bene venduto registrato.</div>');
-}
+function openModal(id){EDIT_ID=id;const o=D.find(x=>x.id==id);if(!o)return;document.getElementById('n').value=o.n||'';document.getElementById('catEdit').value=o.cat||'Altro';document.getElementById('sc').value=o.sc||'';document.getElementById('prc').value=o.prc||'';document.getElementById('de').value=o.de||'';document.getElementById('m').classList.add('o');}
+function closeModal(){document.getElementById('m').classList.remove('o');EDIT_ID=null;}
+async function saveItem(){const o=D.find(x=>x.id==EDIT_ID);if(!o)return;o.n=document.getElementById('n').value.trim();o.cat=document.getElementById('catEdit').value;o.sc=document.getElementById('sc').value.trim();o.prc=document.getElementById('prc').value.trim();o.de=document.getElementById('de').value.trim();await saveDB();closeModal();render();}
+
+function openSellModal(id){SELL_ID=id;document.getElementById('sellItemName').textContent=(D.find(x=>x.id==id)||{}).n||'';document.getElementById('sellAmount').value='';document.getElementById('sellModal').classList.add('on');}
+function closeSellModal(){document.getElementById('sellModal').classList.remove('on');}
+async function confirmSell(){const o=D.find(x=>x.id==SELL_ID);if(!o)return;const amt=parseEuro(document.getElementById('sellAmount').value);if(amt<=0){alert('Importo non valido');return;}o.st='ship';o.soldPrice=amt.toFixed(2).replace('.',',');o.soldPlat=document.getElementById('sellPlatSel').value;o.shipMethod=document.getElementById('sellShipSel').value;await saveDB();closeSellModal();render();}
+
+function openShipModal(id){SHIP_ID=id;const o=D.find(x=>x.id==id);if(!o)return;document.getElementById('shipItemName').textContent=o.n;document.getElementById('shipItemDetails').textContent=`${o.soldPlat} • ${o.soldPrice} €`;document.getElementById('shipModal').classList.add('on');}
+function closeShipModal(){document.getElementById('shipModal').classList.remove('on');}
+async function markShipped(){const o=D.find(x=>x.id==SHIP_ID);if(!o)return;o.st='ven';await saveDB();closeShipModal();render();}
+
+async function togglePers(id){const o=D.find(x=>x.id==id);if(o){o.personal=!o.personal;await saveDB();render();}}
+async function delItem(id){if(!confirm('Eliminare?'))return;D=D.filter(x=>x.id!=id);await saveDB();render();}
+async function resetZipFlag(){D.forEach(x=>x.zip=false);await saveDB();render();}
+
+function openChunkBackup(){const n=Math.ceil(D.length/CHUNK_SIZE);document.getElementById('bpInfo').textContent=`Totale: ${D.length} articoli`;document.getElementById('bpChunks').innerHTML=Array.from({length:n},(_,i)=>`<div class="chunkRow"><b>Blocco ${i+1}/${n}</b><button class="y" onclick="downloadChunk(${i})">Scarica JSON</button></div>`).join('');document.getElementById('backupPanel').classList.add('on');}
+function downloadChunk(i){const b=new Blob([JSON.stringify({items:D.slice(i*CHUNK_SIZE,(i+1)*CHUNK_SIZE)})],{type:'application/json'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`BACKUP_TINO_${i+1}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),500);}
+async function doRestoreFile(inp){const map=new Map(D.map(x=>[String(x.id),x]));for(const f of [...inp.files]){try{const p=JSON.parse(await f.text());(p.items||p||[]).forEach(it=>{if(it&&it.id)map.set(String(it.id),it);});}catch{}}D=[...map.values()];await saveDB();render();inp.value='';}
+async function exportAllZIPSmart(){if(!window.JSZip)return;const list=D.filter(x=>!x.zip&&x.st=='mag'&&!x.personal);if(!list.length){alert('Nessun nuovo articolo');return;}const zip=new JSZip();list.forEach(o=>{const f=zip.folder(`${o.id}`);f.file('info.txt',`Nome: ${o.n}\nCategoria: ${o.cat}\nScatola: ${o.sc}\nPrezzo: ${o.prc}`);(o.im||[]).forEach((b,i)=>{const x=b.split(',')[1];if(x)f.file(`foto_${i+1}.jpg`,x,{base64:true});});o.zip=true;});const blob=await zip.generateAsync({type:'blob'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='ZIP_NUOVI.zip';a.click();await saveDB();render();}
+function exportExcel(){if(!window.XLSX)return;const ws=XLSX.utils.json_to_sheet(D.map(o=>({ID:o.id,Stato:o.st,Categoria:o.cat||'Altro',Nome:o.n,Scatola:o.sc,Prezzo:o.prc,VendutoA:o.soldPrice,Piattaforma:o.soldPlat})));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Inventario');XLSX.writeFile(wb,'INVENTARIO_TINO.xlsx');}
+function openStats(){document.getElementById('statsModal').classList.add('on');const tot=D.filter(x=>x.st=='ven').reduce((s,o)=>s+parseEuro(o.soldPrice),0);document.getElementById('statsSummary').textContent=`Totale venduto: ${tot.toFixed(2)} €`;if(window.Chart){if(chartPlatObj)chartPlatObj.destroy();chartPlatObj=new Chart(document.getElementById('chartPlat'),{type:'bar',data:{labels:['Venduto'],datasets:[{label:'€',data:[tot],backgroundColor:'#22c55e'}]}});}}
 function closeStats(){document.getElementById('statsModal').classList.remove('on');}
 
-function loadMoreItems(){
-  RENDER_LIMIT+=25;
-  render();
-}
-
-function renderDelFilterBar(){
-  let wrap=document.getElementById('delPlatFilterWrap');
-  if(TAB!=='del'){
-    wrap.classList.add('hidden');
-    wrap.innerHTML='';
-    return;
-  }
-  wrap.classList.remove('hidden');
-  let allDel=D.filter(x=>getPendingDelPlats(x).length>0);
-  let cntV=allDel.filter(x=>getPendingDelPlats(x).includes('Vinted')).length;
-  let cntW=allDel.filter(x=>getPendingDelPlats(x).includes('Wallapop')).length;
-  let cntS=allDel.filter(x=>getPendingDelPlats(x).includes('Subito')).length;
-
-  wrap.innerHTML=`
-    <button type="button" class="delFilterBtn ${DEL_PLAT_FILTER==='ALL'?'active':''}" onclick="setDelPlatFilter('ALL')">Tutte (${allDel.length})</button>
-    <button type="button" class="delFilterBtn ${DEL_PLAT_FILTER==='Vinted'?'active':''}" onclick="setDelPlatFilter('Vinted')">Vinted (${cntV})</button>
-    <button type="button" class="delFilterBtn ${DEL_PLAT_FILTER==='Wallapop'?'active':''}" onclick="setDelPlatFilter('Wallapop')">Wallapop (${cntW})</button>
-    <button type="button" class="delFilterBtn ${DEL_PLAT_FILTER==='Subito'?'active':''}" onclick="setDelPlatFilter('Subito')">Subito (${cntS})</button>
-  `;
-}
-
 function render(){
-  try{
-    renderDelFilterBar();
-    let q=(document.getElementById('q').value||'').toLowerCase().trim();
-    let list=D.filter(o=>{
-      if(!o || typeof o!=='object')return false;
-      let pendingDel=getPendingDelPlats(o);
-      if(TAB=='mag'&&!(o.st=='mag' && !o.zip && !o.personal))return false;
-      if(TAB=='all'&&!(o.st=='mag' && !o.personal))return false;
-      if(TAB=='pers'&&!(o.st=='mag' && o.personal))return false;
-      if(TAB=='ship'&&o.st!='ship')return false;
-      if(TAB=='del'){
-        if(pendingDel.length===0)return false;
-        if(DEL_PLAT_FILTER!=='ALL' && !pendingDel.includes(DEL_PLAT_FILTER))return false;
-      }
-      if(TAB=='ven'&&(o.st!='ven' || pendingDel.length>0))return false;
-      if(q){
-        let hay=`${o.n||''} ${o.sc||''} ${o.de||''} ${o.no||''} ${o.soldPlat||''} ${pendingDel.join(' ')}`.toLowerCase();
-        if(!hay.includes(q))return false;
-      }
-      return true;
-    });
-
-    let totalFiltered=list.length;
-    let visibleList=list.slice(0,RENDER_LIMIT);
-
-    let cardsHtml=visibleList.map(o=>{
-      let safeId=Number(o.id)||0;
-      let safeName=escHtml(o.n||'Senza nome');
-      let safeSc=escHtml(o.sc||'');
-      let safePo=escHtml(o.po||'');
-      let safePrc=escHtml(o.prc||'-');
-      let safePlat=escHtml(o.soldPlat||'Non indicata');
-      let safeSoldPrice=escHtml(o.soldPrice||'0,00');
-      let safeSoldDate=escHtml(getSaleDateObj(o).toLocaleDateString('it-IT'));
-      let safeShipHow=escHtml(o.shipMethod=='Altro'?(o.shipOther||'Altro'):(o.shipMethod||''));
-      let descStr=String(o.de||'');
-      let shortDesc=escHtml(descStr.slice(0,220)+(descStr.length>220?'...':''));
-      let imgs=Array.isArray(o.im)?o.im.filter(s=>typeof s==='string' && s.startsWith('data:image')):[];
-      let pendingDel=getPendingDelPlats(o);
-      let badgeClass=o.st=='ven'?'sold':(o.st=='ship'?'ship':(o.personal?'pers':(o.zip?'ok':'new')));
-      let badgeText=o.st=='ven'?'VENDUTO':(o.st=='ship'?'DA SPEDIRE':(o.personal?'PERSONALE':(o.zip?'IN ZIP':'NUOVO')));
-
-      let shipBlock='';
-      if(o.st=='ship' || o.st=='ven'){
-        let isPrinted=!!o.labelPrinted;
-        let reqPlats=getRequiredDelPlats(o.soldPlat);
-        let doneMap=(o.delDone && typeof o.delDone==='object')?o.delDone:{};
-
-        let delRowsHtml='';
-        if(TAB=='del' || pendingDel.length>0){
-          let platsToShow=TAB=='del' && DEL_PLAT_FILTER!=='ALL' ? [DEL_PLAT_FILTER] : reqPlats;
-          delRowsHtml=platsToShow.map(plat=>{
-            let isChecked=!!doneMap[plat];
-            return `
-              <div class="delPlatRow ${isChecked?'checked':''}" onclick="toggleDelPlat(${safeId},'${plat}')" role="checkbox" aria-checked="${isChecked?'true':'false'}">
-                <div class="delPlatLeft">
-                  <span>Da cancellare su: <b style="color:#f87171">${plat}</b></span>
-                  <span class="delPlatBox">${isChecked?'✓':''}</span>
-                </div>
-                <span style="font-size:11px;font-weight:800;color:${isChecked?'#22c55e':'#f87171'}">${isChecked?'Cancellato':'Da cancellare'}</span>
-              </div>
-            `;
-          }).join('');
-        }
-
-        shipBlock=`
-          <div class="shipSaleInfo">
-            Venduto su: <b style="color:#38bdf8">${safePlat}</b> • Incasso: <b style="color:#22c55e">${safeSoldPrice} €</b> • Data: <b>${safeSoldDate}</b>${safeShipHow?` • Consegna: <b>${safeShipHow}</b>`:''}
-          </div>
-          ${o.st=='ship'?`
-            <div class="shipCheckRow ${isPrinted?'checked':''}" onclick="toggleLabelPrinted(${safeId})" role="checkbox" aria-checked="${isPrinted?'true':'false'}">
-              <div class="shipCheckLeft">
-                <span>Etichetta</span>
-                <span class="shipCheckBox">${isPrinted?'✓':''}</span>
-              </div>
-              <span style="font-size:12px;font-weight:800;color:${isPrinted?'#22c55e':'#f59e0b'}">${isPrinted?'Etichetta stampata':'Da stampare'}</span>
-            </div>
-          `:''}
-          ${delRowsHtml}
-        `;
-      }
-
-      let delPhotoRowHtml='';
-      if(o.st=='ven' && imgs.length>0){
-        delPhotoRowHtml=`
-          <div class="delPhotoRow" onclick="deleteSoldPhotos(${safeId})" role="button">
-            <div class="delPhotoLeft">
-              <span>Elimina foto</span>
-              <span class="delPhotoBox">✕</span>
-            </div>
-            <span style="font-size:11px;font-weight:800;color:#f87171">${imgs.length} foto da rimuovere</span>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="card ${o.personal?'pers':''}">
-          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-            <div>
-              <b style="font-size:16px">${safeName}</b><br>
-              <span style="font-size:12px;color:#9aa3b2">Scatola: <b>${safeSc}</b>${o.sc=='SFUSO'&&safePo?` (${safePo})`:''} • Prezzo: <b>${safePrc}</b></span>
-            </div>
-            <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">
-              ${pendingDel.length>0?`<span class="badge sold">🗑️ ${pendingDel.length} da canc.</span>`:''}
-              ${o.fbDone?`<span class="badge ok">✅ FB</span>`:''}
-              <span class="badge ${badgeClass}">${badgeText}</span>
-            </div>
-          </div>
-          ${shipBlock}
-          ${delPhotoRowHtml}
-          <div class="fbCheckRow ${o.fbDone?'checked':''}" onclick="toggleFb(${safeId})" role="checkbox" aria-checked="${o.fbDone?'true':'false'}">
-            <div class="fbCheckLeft">
-              <span class="fbCheckBox">${o.fbDone?'✓':''}</span>
-              <span>Condiviso su Facebook</span>
-            </div>
-            <span style="font-size:11px;font-weight:800;color:${o.fbDone?'#22c55e':'#9aa3b2'}">${o.fbDone?'✓ Condiviso':'Da condividere'}</span>
-          </div>
-          ${imgs.length?`<div class="thumbs">${imgs.map(s=>`<div class=th><img src="${s}" loading="lazy"></div>`).join('')}</div>`:''}
-          ${descStr?`<p style="font-size:13px;color:#cbd5e1;margin:8px 0 0;white-space:pre-line">${shortDesc}</p>`:''}
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-            <button class="s" onclick="openModal(${safeId})">Modifica</button>
-            ${o.st=='mag'?`<button class="g s" onclick="openSellModal(${safeId})">Vendi</button>`:''}
-            ${o.st=='ship'?`<button class="b s" onclick="openShipModal(${safeId})">Gestisci Spedizione</button>`:''}
-            ${(o.st=='ven' || o.st=='ship')?`<button class="c s" onclick="returnItemToWarehouse(${safeId})">↩️ Reso / Magazzino</button>`:''}
-            <button class="s" onclick="togglePers(${safeId})">${o.personal?'Togli ⭐':'⭐ Pers.'}</button>
-            <button class="${o.fbDone?'fbDone':'fb'} s" onclick="shareToFbFeed(${safeId})">${o.fbDone?'✅ FB CONDIVISO':'FB'}</button>
-            <button class="d s" onclick="delItem(${safeId})" style="color:#ef4444">Elimina</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    let moreHtml='';
-    if(totalFiltered>visibleList.length){
-      moreHtml=`<div class="card" style="text-align:center"><button class="y bigBtn" onclick="loadMoreItems()">Carica altri articoli (mostrati ${visibleList.length} di ${totalFiltered})</button></div>`;
-    }
-
-    document.getElementById('L').innerHTML=list.length?(cardsHtml+moreHtml):`<div class="card" style="text-align:center;color:#9aa3b2">Nessun articolo in questa visualizzazione.</div>`;
-  }catch(err){
-    document.getElementById('L').innerHTML=`<div class="card" style="color:#ef4444"><b>Errore nella visualizzazione scheda:</b> ${escHtml(err.message)}</div>`;
-  }
+  const q=(document.getElementById('q').value||'').toLowerCase().trim();
+  const list=D.filter(o=>{
+    if(TAB=='mag'&&!(o.st=='mag'&&!o.zip&&!o.personal))return false;
+    if(TAB=='all'&&!(o.st=='mag'&&!o.personal))return false;
+    if(TAB=='pers'&&!(o.st=='mag'&&o.personal))return false;
+    if(TAB=='ship'&&o.st!='ship')return false;
+    if(TAB=='ven'&&o.st!='ven')return false;
+    if(q&&!`${o.n||''} ${o.sc||''} ${o.cat||''} ${o.de||''}`.toLowerCase().includes(q))return false;
+    return true;
+  });
+  document.getElementById('L').innerHTML=list.map(o=>`
+    <div class="card ${o.personal?'pers':''}">
+      <div style="display:flex;justify-content:space-between;gap:8px">
+        <div><b>${escHtml(o.n||'Senza nome')}</b><br><span style="font-size:12px;color:#9aa3b2">Scatola: <b>${escHtml(o.sc)}</b> • Prezzo: <b>${escHtml(o.prc||'-')}</b></span></div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap"><span class="badge cat">${escHtml(o.cat||'Altro')}</span><span class="badge ${o.st=='ven'?'sold':(o.st=='ship'?'ship':'')}">${o.st.toUpperCase()}</span></div>
+      </div>
+      ${o.im&&o.im.length?`<div class="thumbs">${o.im.map(s=>`<div class=th><img src="${s}" loading="lazy"></div>`).join('')}</div>`:''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+        <button class="s" onclick="openModal(${o.id})">Modifica</button>
+        ${o.st=='mag'?`<button class="g s" onclick="openSellModal(${o.id})">Vendi</button>`:''}
+        ${o.st=='ship'?`<button class="b s" onclick="openShipModal(${o.id})">Spedisci</button>`:''}
+        <button class="s" onclick="togglePers(${o.id})">${o.personal?'Togli ⭐':'⭐ Pers.'}</button>
+        <button class="d s" onclick="delItem(${o.id})" style="color:#ef4444">Elimina</button>
+      </div>
+    </div>
+  `).join('')||'<div class="card" style="text-align:center;color:#9aa3b2">Nessun articolo.</div>';
 }
 
+const savedKey=getGeminiKey();
+if(savedKey)document.getElementById('geminiApiKeyInput').value=savedKey;
 loadDB();
 </script></body></html>
