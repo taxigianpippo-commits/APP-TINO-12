@@ -114,7 +114,7 @@ function getGeminiKey(){return (localStorage.getItem(GEMINI_KEY_STORAGE)||'').tr
 async function callGeminiJson(promptText, base64Jpeg){
   const key=getGeminiKey();
   if(!key)throw new Error('Salva prima la API Key in ⚙️ FUNZIONALITÀ.');
-  const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`;
   const parts=[{text:promptText}];
   if(base64Jpeg)parts.push({inline_data:{mime_type:'image/jpeg',data:base64Jpeg}});
   const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
