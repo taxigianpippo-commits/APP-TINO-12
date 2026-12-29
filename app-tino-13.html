@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L'APP - TINO</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f1115;color:#e5e7eb;padding-bottom:120px}header{position:sticky;top:0;z-index:10;background:#0f1115;border-bottom:1px solid #222;padding:10px;overflow-anchor:none;transform:translateZ(0)}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}input,select,textarea{width:100%;background:#171a23;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin-top:4px}label{font-size:12px;color:#9aa3b2;margin-top:8px;display:block;font-weight:600}.y{background:#facc15;color:#000;font-size:16px;padding:16px}.g{background:#22c55e;color:#000}.b{background:#06b6d4;color:#000}.d{background:#1e222e;color:#fff;border:1px solid #333}.s{background:#2a2e3e;color:#fff;border-radius:8px;border:1px solid #3a3f55;padding:7px 12px;font-size:12px}.c{background:#8b5cf6;color:#fff}.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:16px;padding:12px;margin:10px}.card.pers{border:2px solid #ec4899}.badge{background:#facc15;color:#000;border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px}.badge.ok{background:#22c55e}.badge.sold{background:#ef4444;color:#fff}.badge.ship{background:#f59e0b;color:#000}.badge.transit{background:#38bdf8;color:#000}.badge.pers{background:#ec4899;color:#fff}.thumbs{display:flex;gap:6px;overflow:auto;margin-top:6px}.th{position:relative;flex:0 0 70px}.th img{width:70px;height:70px;object-fit:cover;border-radius:8px}.th b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}.hidden{display:none!important}.bigBtn{width:100%;display:block;margin-top:8px}.top-small{font-size:11px!important;padding:8px!important}.tabs{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.tab{flex:1;padding:8px 4px;border-radius:12px;text-align:center;font-weight:800;line-height:1.15;font-size:10.5px;min-width:56px}.tab.a{background:#facc15;color:#000}.tab.i{background:#1e222e;color:#777}.funcDrawer{background:#161923;border:1px solid #2e3346;border-radius:14px;padding:8px;margin-top:8px}.funcGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.chunkRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#13151d;border:1px solid #2b3042;border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}#backupPanel,#sellModal,#shipModal,#statsModal,#boxesModal,#moveBoxModal,#delAdsModal,#wizardModal,#m{position:fixed;inset:0;background:#000d;z-index:9999;display:none;align-items:center;justify-content:center;padding:14px}#backupPanel.on,#sellModal.on,#shipModal.on,#statsModal.on,#boxesModal.on,#moveBoxModal.on,#delAdsModal.on,#wizardModal.on,#m.o{display:flex}.inner,.sellBox,.shipBox{background:#1e222e;border:1px solid #333;border-radius:16px;padding:16px;width:100%;max-width:680px;max-height:92vh;overflow:auto}#wizardModal{background:#0f1115;flex-direction:column;padding:0}.wizHeader{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #222;width:100%}.wizBar{height:6px;background:#1e222e;width:100%}.wizBar i{display:block;height:100%;background:#facc15}.wizBody{flex:1;overflow:auto;padding:16px;padding-bottom:96px;width:100%;max-width:640px}.wizStep{display:none;flex-direction:column}.wizStep.on{display:flex}.wizFooter{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;border-top:1px solid #333;background:#13151d}.camBox{position:relative;width:100%;background:#000;border-radius:14px;overflow:hidden;border:1px solid #333;min-height:200px;display:flex;align-items:center;justify-content:center}.camBox video{width:100%;max-height:240px;object-fit:cover}.dimGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.dueGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}.marketBox{background:#141824;border:1px solid #facc15;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;color:#fde68a}.boxCard{background:#151822;border:1px solid #2c3144;border-radius:14px;padding:12px;margin-top:10px}.statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.statTile{background:#141824;border:1px solid #2b3146;border-radius:12px;padding:10px}.monthRow{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #2a2f42;font-size:13px}.carrierBar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.carrierChip{background:#151822;border:1px solid #2f364d;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;color:#fbbf24}.chkGrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chkChip{display:inline-flex;align-items:center;gap:5px;background:#141824;border:1px solid #32384f;border-radius:10px;padding:6px 9px;font-size:12px;cursor:pointer}.chkChip input{width:auto;margin:0}.alertBanner{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:10px;margin:10px;font-size:13px;font-weight:700}.searchRow{display:flex;gap:6px;margin-top:8px;align-items:center}.searchRow input{margin-top:0;flex:1}.visChip{display:inline-flex;align-items:center;gap:6px;background:#1e1b4b;border:1px solid #8b5cf6;color:#ddd6fe;border-radius:999px;padding:3px 10px;font-size:11px;margin-top:6px;font-weight:700}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L'APP - TINO</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f1115;color:#e5e7eb;padding-bottom:120px}header{position:sticky;top:0;z-index:10;background:#0f1115;border-bottom:1px solid #222;padding:10px;overflow-anchor:none;transform:translateZ(0)}button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}input,select,textarea{width:100%;background:#171a23;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin-top:4px}label{font-size:12px;color:#9aa3b2;margin-top:8px;display:block;font-weight:600}.y{background:#facc15;color:#000;font-size:16px;padding:16px}.g{background:#22c55e;color:#000}.b{background:#06b6d4;color:#000}.d{background:#1e222e;color:#fff;border:1px solid #333}.s{background:#2a2e3e;color:#fff;border-radius:8px;border:1px solid #3a3f55;padding:7px 12px;font-size:12px}.c{background:#8b5cf6;color:#fff}.card{background:#1a1d27;border:1px solid #2a2d3a;border-radius:16px;padding:12px;margin:10px}.card.pers{border:2px solid #ec4899}.badge{background:#facc15;color:#000;border-radius:20px;padding:2px 8px;font-weight:800;font-size:11px}.badge.ok{background:#22c55e}.badge.sold{background:#ef4444;color:#fff}.badge.ship{background:#f59e0b;color:#000}.badge.transit{background:#38bdf8;color:#000}.badge.pers{background:#ec4899;color:#fff}.thumbs{display:flex;gap:6px;overflow:auto;margin-top:6px}.th{position:relative;flex:0 0 70px}.th img{width:70px;height:70px;object-fit:cover;border-radius:8px}.th b{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}.hidden{display:none!important}.bigBtn{width:100%;display:block;margin-top:8px}.top-small{font-size:11px!important;padding:8px!important}.tabs{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}.tab{flex:1;padding:8px 4px;border-radius:12px;text-align:center;font-weight:800;line-height:1.15;font-size:10.5px;min-width:56px}.tab.a{background:#facc15;color:#000}.tab.i{background:#1e222e;color:#777}.funcDrawer{background:#161923;border:1px solid #2e3346;border-radius:14px;padding:8px;margin-top:8px}.funcGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.chunkRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#13151d;border:1px solid #2b3042;border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}#backupPanel,#sellModal,#shipModal,#statsModal,#boxesModal,#moveBoxModal,#delAdsModal,#wizardModal,#m{position:fixed;inset:0;background:#000d;z-index:9999;display:none;align-items:center;justify-content:center;padding:14px}#backupPanel.on,#sellModal.on,#shipModal.on,#statsModal.on,#boxesModal.on,#moveBoxModal.on,#delAdsModal.on,#wizardModal.on,#m.o{display:flex}.inner,.sellBox,.shipBox{background:#1e222e;border:1px solid #333;border-radius:16px;padding:16px;width:100%;max-width:680px;max-height:92vh;overflow:auto}#wizardModal{background:#0f1115;flex-direction:column;padding:0}.wizHeader{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #222;width:100%}.wizBar{height:6px;background:#1e222e;width:100%}.wizBar i{display:block;height:100%;background:#facc15}.wizBody{flex:1;overflow:auto;padding:16px;padding-bottom:96px;width:100%;max-width:640px}.wizStep{display:none;flex-direction:column}.wizStep.on{display:flex}.wizFooter{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;border-top:1px solid #333;background:#13151d}.camBox{position:relative;width:100%;background:#000;border-radius:14px;overflow:hidden;border:1px solid #333;min-height:200px;display:flex;align-items:center;justify-content:center}.camBox video{width:100%;max-height:240px;object-fit:cover}.dimGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.dueGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}.marketBox{background:#141824;border:1px solid #facc15;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;color:#fde68a}.boxCard{background:#151822;border:1px solid #2c3144;border-radius:14px;padding:12px;margin-top:10px}.statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.statTile{background:#141824;border:1px solid #2b3146;border-radius:12px;padding:10px}.monthRow{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid #2a2f42;font-size:13px}.carrierBar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.carrierChip{background:#151822;border:1px solid #2f364d;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;color:#fbbf24}.chkGrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chkChip{display:inline-flex;align-items:center;gap:5px;background:#141824;border:1px solid #32384f;border-radius:10px;padding:6px 9px;font-size:12px;cursor:pointer}.chkChip input{width:auto;margin:0}.alertBanner{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:10px;margin:10px;font-size:13px;font-weight:700}.shipToolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#161923;border:1px solid #f59e0b;border-radius:14px;padding:10px;margin:10px}.searchRow{display:flex;gap:6px;margin-top:8px;align-items:center}.searchRow input{margin-top:0;flex:1}.visChip{display:inline-flex;align-items:center;gap:6px;background:#1e1b4b;border:1px solid #8b5cf6;color:#ddd6fe;border-radius:999px;padding:3px 10px;font-size:11px;margin-top:6px;font-weight:700}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body>
 
 <div id="backupPanel" onclick="if(event.target==this)this.classList.remove('on')"><div class="inner"><h2 style="margin:0;color:#facc15">Backup a Blocchi</h2><p id="bpInfo" style="color:#9aa3b2;font-size:13px"></p><div id="bpChunks"></div><button class="d bigBtn" onclick="document.getElementById('backupPanel').classList.remove('on')">Chiudi</button></div></div>
 
@@ -112,6 +112,10 @@
 </header>
 
 <div id="dueAlertBanner" class="alertBanner hidden"></div>
+<div id="shipToolbar" class="shipToolbar hidden">
+  <div style="font-size:13px;font-weight:800;color:#fbbf24">🚚 Lista prelievo spedizioni (<span id="shipToolbarCount">0</span>)</div>
+  <button class="y top-small" type="button" onclick="printShipList()">📋 Crea Lista</button>
+</div>
 <div id="L"></div>
 
 <script>
@@ -180,6 +184,12 @@ function getDueStatus(dueDateStr){
   return {code:'ok',text:`Scade ${parts[2]}/${parts[1]}`};
 }
 
+function formatDueDateShort(dueDateStr){
+  if(!dueDateStr)return '-';
+  const parts=String(dueDateStr).split('-');
+  return parts.length===3?`${parts[2]}/${parts[1]}/${parts[0]}`:dueDateStr;
+}
+
 function renderDueAlertBanner(){
   const el=document.getElementById('dueAlertBanner');
   const alerts=[];
@@ -192,6 +202,67 @@ function renderDueAlertBanner(){
   if(!alerts.length){el.classList.add('hidden');el.textContent='';return;}
   el.classList.remove('hidden');
   el.textContent='⏰ AVVISO SPEDIZIONE: '+alerts.join(' • ');
+}
+
+function renderShipToolbar(){
+  const bar=document.getElementById('shipToolbar');
+  const shipItems=D.filter(x=>x.st=='ship');
+  if(TAB!=='ship'){bar.classList.add('hidden');return;}
+  bar.classList.remove('hidden');
+  document.getElementById('shipToolbarCount').textContent=shipItems.length;
+}
+
+function printShipList(){
+  const shipItems=D.filter(x=>x.st=='ship').sort((a,b)=>{
+    const da=a.dueDate||'9999-99-99',db=b.dueDate||'9999-99-99';
+    if(da!==db)return da.localeCompare(db);
+    return String(a.sc||'SFUSO').localeCompare(String(b.sc||'SFUSO'),undefined,{numeric:true});
+  });
+  if(!shipItems.length){alert('Nessun articolo in Da Spedire.');return;}
+  const w=window.open('','_blank');
+  if(!w){alert('Consenti i popup per creare e stampare la lista.');return;}
+  let tot=0;
+  const rows=shipItems.map((o,i)=>{
+    const amt=parseEuro(o.soldPrice);
+    tot+=amt;
+    const due=getDueStatus(o.dueDate);
+    const dueTxt=o.dueDate?`${formatDueDateShort(o.dueDate)}${due&&(due.code==='late'||due.code==='soon')?' ⚠️':''}`:'-';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><b>${escHtml(o.n||'Senza nome')}</b>${o.soldPlat?`<div class="sub">${escHtml(o.soldPlat)}${o.shipMethod?' • '+escHtml(o.shipMethod):''}</div>`:''}</td>
+      <td>${escHtml(o.carrier||'Altro')}</td>
+      <td>${escHtml(dueTxt)}</td>
+      <td class="num">${amt.toFixed(2).replace('.',',')} €</td>
+      <td class="box"><b>${escHtml(o.sc||'SFUSO')}</b></td>
+    </tr>`;
+  }).join('');
+  const nowStr=new Date().toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  w.document.write(`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Lista Da Spedire — TINO</title><style>
+    body{font-family:system-ui,Arial,sans-serif;margin:20px;color:#111}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:14px}
+    h1{margin:0;font-size:22px}
+    .meta{font-size:13px;color:#444}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{border:1px solid #222;padding:8px;vertical-align:top}
+    th{background:#f3f4f6;text-align:left}
+    td.num,th.num{text-align:right;white-space:nowrap}
+    td.box,th.box{text-align:center;white-space:nowrap}
+    .sub{font-size:11px;color:#555;margin-top:2px}
+    tfoot td{background:#f3f4f6;font-weight:800}
+    .btn{background:#111;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+    @media print{.no-print{display:none!important}body{margin:0}}
+  </style></head><body>
+    <div class="top">
+      <div><h1>📦 Lista Oggetti Da Spedire</h1><div class="meta">Generata il ${escHtml(nowStr)} • Pacchi: ${shipItems.length}</div></div>
+      <button class="btn no-print" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Titolo</th><th>Spedizioniere</th><th>Scadenza</th><th class="num">Importo</th><th class="box">N° Scatola</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td colspan="4" class="num">TOTALE</td><td class="num">${tot.toFixed(2).replace('.',',')} €</td><td></td></tr></tfoot>
+    </table>
+  </body></html>`);
+  w.document.close();
 }
 
 function getCarrierCounts(){
@@ -317,9 +388,10 @@ function updQuota(){
   let b=D.map(x=>parseInt(x.sc,10)).filter(n=>!isNaN(n)&&n>0);
   document.getElementById('boxTotalBadge').textContent=b.length?Math.max(...b):'0';
   renderDueAlertBanner();
+  renderShipToolbar();
 }
 
-function setTab(t){TAB=t;['mag','all','pers','ship','transit','ven'].forEach(k=>document.getElementById('t'+k[0].toUpperCase()+k.slice(1)).className='tab '+(t==k?'a':'i'));render();}
+function setTab(t){TAB=t;['mag','all','pers','ship','transit','ven'].forEach(k=>document.getElementById('t'+k[0].toUpperCase()+k.slice(1)).className='tab '+(t==k?'a':'i'));renderShipToolbar();render();}
 
 async function startCameraStream(){
   stopCameraStream();
@@ -554,6 +626,7 @@ function openStats(){
 function closeStats(){document.getElementById('statsModal').classList.remove('on');}
 
 function render(){
+  renderShipToolbar();
   const q=(document.getElementById('q').value||'').toLowerCase().trim();
   const list=D.filter(o=>{
     if(TAB=='mag'&&!(o.st=='mag'&&!o.zip&&!o.personal))return false;
